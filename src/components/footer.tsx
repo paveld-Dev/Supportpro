@@ -12,10 +12,10 @@ const getImageSrc = (img: any): string => {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink dark:bg-[#080808] text-white/80 px-5 md:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 border-t border-white/10 dark:border-white/5">
-      <div className="mx-auto max-w-[1152px] grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 text-xs">
+    <footer className="relative z-10 bg-[#1A1A18] dark:bg-[#080808] text-white/80 px-5 md:px-6 lg:px-8 pt-10 sm:pt-16 lg:pt-24 pb-24 border-t border-white/10 dark:border-white/5">
+      <div className="mx-auto max-w-[1152px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 sm:gap-10 text-xs">
         {/* Brand Column */}
-        <div className="col-span-2 md:col-span-1">
+        <div>
           <Link href="/" className="inline-block">
             <img
               src={getImageSrc(logoWhite)}
@@ -23,14 +23,60 @@ export function SiteFooter() {
               className="h-12 md:h-14 w-auto object-contain"
             />
           </Link>
-          <p className="mt-3 text-white/50 dark:text-[#777773] leading-relaxed max-w-[220px]">
-            Enterprise infrastructure support, 24/7/365.
-          </p>
+        </div>
+
+        {/* Contact Us */}
+        <div>
+          <div className="font-medium text-[var(--primary)] mb-3 sm:mb-4 text-[13px]">Contact Us</div>
+          <div className="space-y-2 text-white/70 dark:text-white/60">
+            <div className="font-medium text-white/90">Sales and Support</div>
+            <div>
+              Phone:{' '}
+              <a href="tel:18476076123" className="hover:text-[#FF8101] transition-colors">
+                1-(847)-607-6123
+              </a>
+            </div>
+            <div>
+              Sales:{' '}
+              <a href="mailto:sales@supportpro.com" className="hover:text-[#FF8101] transition-colors">
+                sales@supportpro.com
+              </a>
+            </div>
+            <div>
+              Support:{' '}
+              <a href="mailto:support@supportpro.com" className="hover:text-[#FF8101] transition-colors">
+                support@supportpro.com
+              </a>
+            </div>
+            <div>
+              MS Team:{' '}
+              <span className="text-white/80">support@supportpro.com</span>
+            </div>
+            <div className="pt-1">
+              <div className="font-medium text-white/90">Postal Address</div>
+              <div>1020 Milwaukee Ave, #245,</div>
+              <div>Deerfield, IL-60015</div>
+              <div>USA</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Industry Solutions */}
+        <div>
+          <div className="font-medium text-[var(--primary)] mb-3 sm:mb-4 text-[13px]">Industry Solutions</div>
+          <div className="space-y-2.5 text-white/70 dark:text-white/60">
+            <div>Web Hosting Services</div>
+            <div>Service Providers</div>
+            <div>E-Commerce Companies</div>
+            <div>Software Vendors</div>
+            <div>Web Developers</div>
+            <div>ISPs</div>
+          </div>
         </div>
 
         {/* About Us */}
         <div>
-          <div className="font-medium text-white mb-3 sm:mb-4 text-[13px]">About Us</div>
+          <div className="font-medium text-[var(--primary)] mb-3 sm:mb-4 text-[13px]">About Us</div>
           <div className="space-y-2.5 text-white/70 dark:text-white/60">
             <div>
               <a href="https://www.supportpro.com/aboutus.php" target="_blank" rel="noreferrer" className="hover:text-[#FF8101] transition-colors">
@@ -53,6 +99,11 @@ export function SiteFooter() {
               </Link>
             </div>
             <div>
+              <a href="https://www.supportpro.com/affiliates.php" target="_blank" rel="noreferrer" className="hover:text-[#FF8101] transition-colors">
+                Affiliates
+              </a>
+            </div>
+            <div>
               <a href="https://www.supportpro.com/partners.php" target="_blank" rel="noreferrer" className="hover:text-[#FF8101] transition-colors">
                 Partners
               </a>
@@ -67,12 +118,12 @@ export function SiteFooter() {
 
         {/* Popular Plans */}
         <div>
-          <div className="font-medium text-white mb-3 sm:mb-4 text-[13px]">Popular Plans</div>
+          <div className="font-medium text-[var(--primary)] mb-3 sm:mb-4 text-[13px]">Popular Plans</div>
           <div className="space-y-2.5 text-white/70 dark:text-white/60">
             <div>
-              <a href="https://www.supportpro.com/dedicated-team.php" target="_blank" rel="noreferrer" className="hover:text-[#FF8101] transition-colors">
+              <Link href="/dedicated-team-support" className="hover:text-[#FF8101] transition-colors">
                 Dedicated Team Support
-              </a>
+              </Link>
             </div>
             <div>
               <a href="https://www.supportpro.com/helpdesk-support.php" target="_blank" rel="noreferrer" className="hover:text-[#FF8101] transition-colors">
@@ -89,7 +140,7 @@ export function SiteFooter() {
 
         {/* Legal */}
         <div>
-          <div className="font-medium text-white mb-3 sm:mb-4 text-[13px]">Legal</div>
+          <div className="font-medium text-[var(--primary)] mb-3 sm:mb-4 text-[13px]">Legal</div>
           <div className="space-y-2.5 text-white/70 dark:text-white/60">
             <div>
               <a href="https://www.supportpro.com/privacy.php" target="_blank" rel="noreferrer" className="hover:text-[#FF8101] transition-colors">
@@ -107,7 +158,6 @@ export function SiteFooter() {
 
       <div className="mx-auto max-w-[1152px] mt-10 sm:mt-12 pt-6 border-t border-white/10 dark:border-white/5 text-white/40 dark:text-white/30 text-xs flex flex-col sm:flex-row items-center justify-between gap-3">
         <div>© 2026 SupportPRO.com. All Rights Reserved</div>
-        <div className="text-white/30 text-[11px]">Quality processes. Measurable results.</div>
       </div>
     </footer>
   );

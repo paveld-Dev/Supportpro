@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -10,41 +10,17 @@ import {
   useMotionValueEvent,
   useTransform,
 } from 'motion/react';
-import {
-  CloudCog,
-  Database,
-  Cloud,
-  LayoutGrid,
-  GitMerge,
-  Cpu,
-  Server,
-  UserCheck,
-  UserPlus,
-  Users,
-  Headphones,
-  MessageCircle,
-  Clock,
-  ArrowRightLeft,
-  ShieldAlert,
-  Blocks,
-  ShieldCheck,
-  Code,
-  Briefcase,
-  ChevronDown,
-  ArrowRight,
-  Menu,
-  X,
-  Sparkles,
-  Terminal,
-  Layers,
-  Sliders,
-  Award,
-  Layout,
-  Waypoints,
-} from 'lucide-react';
+import { ChevronDown, ArrowRight, Menu, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { navGroups, directNavLink } from '@/data/navigation';
+import { NavMegaMenu } from '@/components/nav-mega-menu';
 import logoWhite from '@/assets/SupportPRO-logo (1) 1.svg';
 import logoBlack from '@/assets/SupportPRO-logo black.svg';
+
+export const navItems = navGroups;
+
+const FOCUS_RING =
+  'focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-solid focus-visible:outline-[var(--focus-ring-color)] focus-visible:outline-offset-[var(--focus-ring-offset)]';
 
 const getImageSrc = (img: any): string => {
   if (!img) return '';
@@ -53,103 +29,17 @@ const getImageSrc = (img: any): string => {
   return String(img);
 };
 
-export const navItems = [
-  {
-    label: 'Services',
-    sections: [
-      {
-        heading: 'Cloud Support',
-        items: [
-          { label: 'Cloud Management', desc: 'Full-stack cloud operations', icon: CloudCog, href: '/cloudmanagement' },
-          { label: 'AWS Support', desc: 'EC2, RDS, S3 & beyond', icon: Database, href: '/aws-management' },
-          { label: 'Google Cloud', desc: 'GCP infrastructure managed', icon: Cloud, href: '/google-cloud-support' },
-          { label: 'Azure Support', desc: 'Microsoft Azure managed', icon: LayoutGrid, href: '/azure-support' },
-          { label: 'DevOps Support', desc: 'CI/CD & pipeline engineering', icon: GitMerge, href: '/devops-support' },
-        ],
-      },
-      {
-        heading: 'Server Administration',
-        items: [
-          { label: 'Node Management', desc: 'Dedicated node monitoring', icon: Cpu, href: '/nodemanagement' },
-          { label: 'Dedicated Server', desc: 'Bare-metal server support', icon: Server, href: '/dedicated-server-support' },
-          { label: 'Free Server Checkup', desc: 'Complimentary server audit', icon: ShieldCheck, href: '/free-server-checkup' },
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Outsourced Support',
-    sections: [
-      {
-        heading: 'Dedicated Support',
-        items: [
-          { label: 'Dedicated Tech Support', desc: 'Your brand, our engineers', icon: UserCheck, href: 'https://www.supportpro.com/dedicated-tech.php' },
-          { label: 'Semi-Dedicated Support', desc: 'Flexible shared staffing', icon: UserPlus, href: 'https://www.supportpro.com/semi-dedicated-support.php' },
-          { label: 'Dedicated Team', desc: 'Full team under your banner', icon: Users, href: 'https://www.supportpro.com/dedicated-team.php' },
-        ],
-      },
-      {
-        heading: 'Client Support',
-        items: [
-          { label: 'Helpdesk Support', desc: 'Ticket-based 24/7 coverage', icon: Headphones, href: 'https://www.supportpro.com/helpdesk-support.php' },
-          { label: 'Live Chat Support', desc: 'Real-time chat agents', icon: MessageCircle, href: 'https://www.supportpro.com/live-chat-support.php' },
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Products',
-    sections: [
-      {
-        heading: 'Services',
-        items: [
-          { label: 'Hourly Administration', desc: 'On-demand server tasks', icon: Clock, href: 'https://www.supportpro.com/hourly-administration.php' },
-          { label: 'Server Migration', desc: 'Zero-downtime migrations', icon: ArrowRightLeft, href: 'https://www.supportpro.com/server-migration.php' },
-          { label: 'Abuse Handling', desc: 'DMCA & spam mitigation', icon: ShieldAlert, href: 'https://www.supportpro.com/abuse-handling.php' },
-        ],
-      },
-      {
-        heading: 'Products',
-        items: [
-          { label: 'Server Manager Addon', desc: 'WHMCS marketplace plugin', badge: 'Popular', icon: Blocks, href: 'https://www.supportpro.com/server-manager-addon.php' },
-          { label: 'Server Scanner', desc: 'Automated vulnerability scanner', icon: ShieldCheck, href: '/scanner' },
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Development',
-    sections: [
-      {
-        heading: 'Hire Talent',
-        items: [
-          { label: 'Hire a Developer', desc: 'Vetted full-stack engineers', icon: Code, href: '/hireadeveloper' },
-          { label: 'Hire a Dev Team', desc: 'Complete project squads', icon: Briefcase, href: '/hireadevelopmentteam' },
-        ],
-      },
-      {
-        heading: 'Hero Section Variations',
-        items: [
-          { label: 'Hero Section 1', desc: 'Cinematic video ambient & 23+ yrs badge', badge: 'Default', icon: Sparkles, href: '/?hero=1' },
-          { label: 'Hero Section 2', desc: 'Location details & bottom-left exp badge', badge: 'Updated', icon: Award, href: '/?hero=2' },
-          { label: 'Hero Section 3', desc: 'Interactive slider with DevOps, Support & Hosting', badge: 'Slider', icon: Layers, href: '/?hero=3' },
-          { label: 'Hero Section 4', desc: 'Executive split with coverage estimator', badge: 'Interactive', icon: Sliders, href: '/?hero=4' },
-          { label: 'Hero Section 5', desc: 'Interactive 3D WebGL Globe layout', badge: 'Globe', icon: Layout, href: '/?hero=5' },
-          { label: 'Hero Section 6', desc: 'Interactive 3D WebGL Globe layout (Copy)', badge: 'Globe', icon: Layout, href: '/?hero=6' },
-        ],
-      },
-    ],
-  },
-];
-
 export function Nav() {
   const { scrollY } = useScroll();
   const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
   const { theme, setTheme, mounted } = useTheme();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
-  const isHomePage = pathname === '/';
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
+  const pathname = usePathname() || '/';
+
+  const navRef = useRef<HTMLElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const isPast = latest > 500;
@@ -158,16 +48,60 @@ export function Nav() {
     }
   });
 
-  const bg = useTransform(scrollY, [0, 200], ['rgba(18,18,18,0.85)', 'rgba(18,18,18,0.95)']);
+  // Close open desktop dropdown on Escape and return focus to its trigger
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (openMenu) {
+          const trigger = triggerRefs.current[openMenu];
+          setOpenMenu(null);
+          trigger?.focus();
+        } else if (mobileMenuOpen) {
+          setMobileMenuOpen(false);
+        }
+      }
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [openMenu, mobileMenuOpen]);
+
+  const bg = useTransform(
+    scrollY,
+    [0, 200],
+    ['rgba(17,17,17,0.88)', 'rgba(17,17,17,0.96)']
+  );
 
   // In light mode, show the black SupportPRO emblem logo; in dark mode, show white logo.
   const isLogoBlack = mounted && theme === 'light';
   const currentLogo = isLogoBlack ? logoBlack : logoWhite;
 
+  const isGroupActive = (groupId: string) => {
+    const group = navGroups.find((g) => g.id === groupId);
+    if (!group) return false;
+    const matchInSections = group.sections.some((sec) =>
+      sec.items.some((it) => it.href === pathname)
+    );
+    const matchFooter = group.footerStrip?.href === pathname;
+    return matchInSections || matchFooter;
+  };
+
+  const isCaseStudiesActive = pathname.startsWith(directNavLink.href);
+
   return (
     <>
       {/* ── Main nav ── */}
       <nav
+        ref={navRef}
+        aria-label="Main navigation"
         className="fixed top-4 left-0 right-0 z-50 mx-auto flex max-w-[1152px] items-center justify-between px-5 md:px-6 lg:px-8"
         onMouseLeave={() => setOpenMenu(null)}
       >
@@ -176,9 +110,12 @@ export function Nav() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex items-center self-center"
+          className="flex items-center self-center shrink-0"
         >
-          <Link href="/" className="flex items-center gap-2 min-w-0">
+          <Link
+            href="/"
+            className={`flex items-center gap-2 min-w-0 rounded-[var(--radius-pill)] ${FOCUS_RING}`}
+          >
             <img
               src={getImageSrc(currentLogo)}
               alt="SupportPRO Logo"
@@ -194,135 +131,107 @@ export function Nav() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="relative flex items-center gap-1 rounded-full backdrop-blur-md px-2 py-1.5 text-sm text-white border border-white/10 shrink-0"
+          className="relative flex items-center gap-1 rounded-[var(--radius-pill)] backdrop-blur-md px-2 py-1.5 text-sm text-[#F5F5F2] border border-white/10 shrink-0"
         >
-          {/* Mega-menu triggers — hidden below sm */}
-          {navItems.map((item) => (
-            <div
-              key={item.label}
-              className="hidden sm:block relative"
-              onMouseEnter={() => setOpenMenu(item.label)}
-            >
-              <button className="cursor-morph flex items-center gap-1 px-3.5 py-1.5 rounded-full hover:bg-white/10 transition font-medium">
-                {item.label}
-                <ChevronDown
-                  size={12}
-                  className={`transition-transform duration-200 ${openMenu === item.label ? 'rotate-180' : ''}`}
+          {/* Desktop mega-menu triggers (1024px+) */}
+          {navGroups.map((group) => {
+            const isOpen = openMenu === group.id;
+            const isActive = isGroupActive(group.id);
+            return (
+              <div
+                key={group.id}
+                className="hidden lg:block relative"
+                onMouseEnter={() => setOpenMenu(group.id)}
+              >
+                <button
+                  ref={(el) => {
+                    triggerRefs.current[group.id] = el;
+                  }}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-haspopup="true"
+                  aria-controls={`nav-menu-${group.id}`}
+                  onClick={() => setOpenMenu(isOpen ? null : group.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setOpenMenu(isOpen ? null : group.id);
+                    }
+                  }}
+                  className={`flex items-center gap-1 px-3 py-1.5 rounded-[var(--radius-pill)] transition font-medium whitespace-nowrap ${FOCUS_RING} ${
+                    isActive
+                      ? 'text-[var(--primary)] bg-white/10'
+                      : isOpen
+                      ? 'text-white bg-white/10'
+                      : 'text-[#F5F5F2] hover:bg-white/10'
+                  }`}
+                >
+                  <span>{group.label}</span>
+                  <ChevronDown
+                    size={13}
+                    aria-hidden="true"
+                    className={`transition-transform duration-200 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                <NavMegaMenu
+                  group={group}
+                  isOpen={isOpen}
+                  pathname={pathname}
+                  onClose={() => setOpenMenu(null)}
                 />
-              </button>
+              </div>
+            );
+          })}
 
-              {/* Dropdown panel */}
-              <AnimatePresence>
-                {openMenu === item.label && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                    transition={{ type: 'spring', damping: 26, stiffness: 360 }}
-                    className={`absolute left-1/2 -translate-x-1/2 top-[calc(100%+12px)] ${
-                      item.sections.length > 1 ? 'min-w-[500px]' : 'min-w-[290px]'
-                    } rounded-[26px] bg-white/[0.98] dark:bg-[#14161e]/[0.97] backdrop-blur-2xl border border-black/[0.08] dark:border-white/[0.14] shadow-[0_24px_60px_rgba(0,0,0,0.14),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-[0_28px_64px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.18)] overflow-hidden z-50`}
-                    style={{ color: 'initial' }}
-                  >
-                    {/* Columns */}
-                    <div className={`grid gap-0 p-2 ${item.sections.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                      {item.sections.map((section, si) => (
-                        <div
-                          key={section.heading}
-                          className={`p-3 ${
-                            si < item.sections.length - 1 && item.sections.length > 1
-                              ? 'border-r border-black/[0.06] dark:border-white/[0.08]'
-                              : ''
-                          }`}
-                        >
-                          <p className="px-3 mb-2 text-[10px] font-mono uppercase tracking-wider text-ink/45 dark:text-white/40">
-                            {section.heading}
-                          </p>
-                          <div className="space-y-1">
-                            {section.items.map((it) => {
-                              const isInternal = it.href?.startsWith('/');
-                              const LinkComponent = isInternal ? Link : 'a';
-                              const linkProps = isInternal
-                                ? { href: it.href }
-                                : { href: it.href || '#', target: it.href?.startsWith('http') ? '_blank' : undefined, rel: it.href?.startsWith('http') ? 'noreferrer' : undefined };
-
-                              return (
-                                <LinkComponent
-                                  key={it.label}
-                                  {...(linkProps as any)}
-                                  onClick={() => {
-                                    setOpenMenu(null);
-                                    if (it.href?.includes('hero=')) {
-                                      const heroNum = it.href.split('hero=')[1];
-                                      if (typeof window !== 'undefined') {
-                                        window.dispatchEvent(new CustomEvent('supportpro:switch-hero', { detail: heroNum }));
-                                      }
-                                    }
-                                  }}
-                                  className="cursor-morph group flex items-start gap-3 px-3 py-2.5 rounded-[18px] border border-transparent hover:border-black/[0.08] dark:hover:border-white/[0.16] hover:bg-black/[0.05] dark:hover:bg-white/[0.10] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_4px_12px_rgba(0,0,0,0.05)] dark:hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_4px_14px_rgba(0,0,0,0.28)] transition-all duration-150"
-                                >
-                                  <div className="mt-0.5 w-8 h-8 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] flex items-center justify-center shrink-0 text-[#FF8101] group-hover:bg-[#FF8101] group-hover:text-white group-hover:border-[#FF8101] group-hover:shadow-md group-hover:shadow-[#FF8101]/30 transition-all duration-150">
-                                    {it.icon ? <it.icon size={15} strokeWidth={1.6} /> : <span className="w-1.5 h-1.5 rounded-full bg-[#FF8101] group-hover:bg-white" />}
-                                  </div>
-                                  <div className="min-w-0">
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-[13px] font-semibold text-ink dark:text-white/95 group-hover:text-[#FF8101] dark:group-hover:text-white transition-colors leading-snug">
-                                        {it.label}
-                                      </span>
-                                      {'badge' in it && it.badge && (
-                                        <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#FF8101]/15 text-[#FF8101]">
-                                          {it.badge}
-                                        </span>
-                                      )}
-                                    </div>
-                                    <p className="text-[11px] text-ink/55 dark:text-white/45 leading-snug mt-0.5">
-                                      {it.desc}
-                                    </p>
-                                  </div>
-                                </LinkComponent>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          ))}
-
-          {/* Divider */}
-          <span className="mx-1 h-4 w-px bg-white/20 hidden sm:block" />
-
-          {/* Sign Up — subtle outlined pill */}
+          {/* 5th top-level item: Case studies */}
           <Link
-            href="/signup"
-            className="hidden md:block cursor-morph px-4 py-1.5 rounded-full text-white/90 hover:border-[#FF8101] hover:text-[#FF8101] transition-all duration-200 font-medium"
+            href={directNavLink.href}
+            aria-current={isCaseStudiesActive ? 'page' : undefined}
+            onClick={() => {
+              setOpenMenu(null);
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new Event('case-studies:reset'));
+              }
+            }}
+            className={`hidden lg:flex items-center px-3 py-1.5 rounded-[var(--radius-pill)] transition font-medium whitespace-nowrap ${FOCUS_RING} ${
+              isCaseStudiesActive
+                ? 'text-[var(--primary)] bg-white/10'
+                : 'text-[#F5F5F2] hover:bg-white/10'
+            }`}
           >
-            Sign up
+            {directNavLink.label}
           </Link>
 
           {/* Divider */}
-          <span className="mx-1 h-4 w-px bg-white/20 hidden md:block" />
+          <span
+            className="mx-1 h-4 w-px bg-white/20 hidden lg:block"
+            aria-hidden="true"
+          />
 
           {/* Login CTA */}
           <Link
             href="/clientlogin"
-            className="cursor-morph px-4 py-1.5 rounded-full bg-[#FF8101] text-white font-medium hover:brightness-110 transition-all duration-200"
+            className={`px-4 py-1.5 rounded-[var(--radius-pill)] bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] font-medium whitespace-nowrap transition-colors ${FOCUS_RING}`}
           >
             Login
           </Link>
 
           {/* Divider */}
-          <span className="mx-1 h-4 w-px bg-white/20 hidden sm:block" />
+          <span
+            className="mx-1 h-4 w-px bg-white/20 hidden lg:block"
+            aria-hidden="true"
+          />
 
           {/* Theme toggle */}
           <button
+            type="button"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             aria-label="Toggle dark mode"
             suppressHydrationWarning
-            className="relative flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/15 transition-all duration-200 text-white shrink-0"
+            className={`relative flex h-8 w-8 items-center justify-center rounded-[var(--radius-pill)] hover:bg-white/15 transition-all duration-200 text-[#F5F5F2] shrink-0 ${FOCUS_RING}`}
           >
             {mounted ? (
               <AnimatePresence mode="wait" initial={false}>
@@ -342,6 +251,7 @@ export function Nav() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    aria-hidden="true"
                   >
                     <circle cx="12" cy="12" r="4" />
                     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
@@ -358,6 +268,7 @@ export function Nav() {
                     height="14"
                     viewBox="0 0 24 24"
                     fill="currentColor"
+                    aria-hidden="true"
                   >
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                   </motion.svg>
@@ -374,6 +285,7 @@ export function Nav() {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                aria-hidden="true"
               >
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
@@ -381,86 +293,179 @@ export function Nav() {
             )}
           </button>
 
-          {/* Mobile menu toggle */}
+          {/* Mobile menu toggle (below 1024px) */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle mobile menu"
-            className="sm:hidden relative flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/15 transition-all duration-200 text-white shrink-0"
+            aria-label={mobileMenuOpen ? 'Close mobile menu' : 'Open mobile menu'}
+            aria-expanded={mobileMenuOpen}
+            className={`lg:hidden relative flex h-8 w-8 items-center justify-center rounded-[var(--radius-pill)] hover:bg-white/15 transition-all duration-200 text-[#F5F5F2] shrink-0 ${FOCUS_RING}`}
           >
-            {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+            {mobileMenuOpen ? (
+              <X size={16} aria-hidden="true" />
+            ) : (
+              <Menu size={16} aria-hidden="true" />
+            )}
           </button>
         </motion.div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Accordion Menu (< 1024px) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-cream/95 dark:bg-[#111]/95 backdrop-blur-xl sm:hidden pt-24 px-6 pb-6 overflow-y-auto"
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 bg-[var(--bg-base)]/98 backdrop-blur-xl lg:hidden pt-24 px-5 pb-8 overflow-y-auto"
           >
-            <div className="flex flex-col gap-6">
-              {navItems.map((item) => (
-                <div key={item.label} className="flex flex-col gap-3">
-                  <div className="text-[16px] font-display font-medium text-ink dark:text-white border-b border-ink/10 dark:border-white/10 pb-2">
-                    {item.label}
-                  </div>
-                  <div className="flex flex-col gap-2 pl-2">
-                    {item.sections.map((sec) => (
-                      <div key={sec.heading} className="flex flex-col gap-1.5 mt-1">
-                        <div className="text-[12px] font-semibold text-ink/50 dark:text-white/40 tracking-normal mb-1">
-                          {sec.heading}
-                        </div>
-                        {sec.items.map((it) => {
-                          const isInternal = it.href?.startsWith('/');
-                          const LinkComponent = isInternal ? Link : 'a';
-                          const linkProps = isInternal
-                            ? { href: it.href }
-                            : { href: it.href || '#', target: it.href?.startsWith('http') ? '_blank' : undefined, rel: it.href?.startsWith('http') ? 'noreferrer' : undefined };
+            <div className="mx-auto max-w-[640px] flex flex-col gap-2">
+              {navGroups.map((group) => {
+                const isExpanded = openMobileGroup === group.id;
+                const isActive = isGroupActive(group.id);
+                return (
+                  <div
+                    key={group.id}
+                    className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-1)] overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() =>
+                        setOpenMobileGroup(isExpanded ? null : group.id)
+                      }
+                      className={`w-full flex items-center justify-between px-4 py-3.5 text-left text-[15px] font-medium transition-colors ${FOCUS_RING} ${
+                        isActive
+                          ? 'text-[var(--primary)]'
+                          : 'text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <span>{group.label}</span>
+                      <ChevronDown
+                        size={16}
+                        aria-hidden="true"
+                        className={`text-[var(--text-secondary)] transition-transform duration-200 ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
 
-                          return (
-                            <LinkComponent
-                              key={it.label}
-                              {...(linkProps as any)}
-                              className="text-[14px] text-ink/80 dark:text-white/80 py-1.5 flex items-center gap-2"
-                              onClick={() => {
-                                setMobileMenuOpen(false);
-                                if (it.href?.includes('hero=')) {
-                                  const heroNum = it.href.split('hero=')[1];
-                                  if (typeof window !== 'undefined') {
-                                    window.dispatchEvent(new CustomEvent('supportpro:switch-hero', { detail: heroNum }));
-                                  }
-                                }
-                              }}
-                            >
-                              <it.icon size={14} className="text-[#FF8101]" />
-                              {it.label}
-                            </LinkComponent>
-                          );
-                        })}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--surface-2)]"
+                        >
+                          <div className="p-3 space-y-4">
+                            {group.sections.map((sec) => (
+                              <div key={sec.heading} className="space-y-1.5">
+                                <p className="px-2 text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
+                                  {sec.heading}
+                                </p>
+                                {sec.items.map((it) => {
+                                  const Icon = it.icon;
+                                  const itemActive = pathname === it.href;
+                                  return (
+                                    <Link
+                                      key={it.label}
+                                      href={it.href}
+                                      aria-current={itemActive ? 'page' : undefined}
+                                      onClick={() => setMobileMenuOpen(false)}
+                                      className={`flex items-start gap-3 px-2.5 py-2 rounded-xl transition-colors ${FOCUS_RING} ${
+                                        itemActive
+                                          ? 'bg-[var(--surface-1)] text-[var(--primary)]'
+                                          : 'hover:bg-[var(--surface-1)]'
+                                      }`}
+                                    >
+                                      <div className="mt-0.5 w-8 h-8 rounded-xl bg-[var(--surface-1)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0 text-[var(--primary)]">
+                                        <Icon
+                                          size={16}
+                                          strokeWidth={1.75}
+                                          aria-hidden="true"
+                                        />
+                                      </div>
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex items-center gap-2">
+                                          <span className="text-[14px] font-medium text-[var(--text-primary)]">
+                                            {it.label}
+                                          </span>
+                                          {it.badge && (
+                                            <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-[var(--radius-pill)] bg-[var(--primary)]/15 text-[var(--primary)]">
+                                              {it.badge}
+                                            </span>
+                                          )}
+                                        </div>
+                                        <p className="text-[12px] text-[var(--text-secondary)] leading-snug mt-0.5">
+                                          {it.desc}
+                                        </p>
+                                      </div>
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            ))}
 
-              <div className="flex flex-col gap-3 mt-4 pt-6 border-t border-ink/10 dark:border-white/10">
+                            {(group.footerStrip || group.viewAllLink) && (
+                              <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 px-2">
+                                {group.footerStrip && (
+                                  <Link
+                                    href={group.footerStrip.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-pill)] bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] text-[12px] font-medium ${FOCUS_RING}`}
+                                  >
+                                    <span>{group.footerStrip.label}</span>
+                                    <ArrowRight size={13} aria-hidden="true" />
+                                  </Link>
+                                )}
+                                {group.viewAllLink && (
+                                  <Link
+                                    href={group.viewAllLink.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className={`inline-flex items-center gap-1 text-[12px] font-medium text-[var(--text-primary)] hover:text-[var(--primary)] ${FOCUS_RING}`}
+                                  >
+                                    <span>{group.viewAllLink.label}</span>
+                                    <ArrowRight size={13} aria-hidden="true" />
+                                  </Link>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+
+              <Link
+                href={directNavLink.href}
+                aria-current={isCaseStudiesActive ? 'page' : undefined}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  if (typeof window !== 'undefined') {
+                    window.dispatchEvent(new Event('case-studies:reset'));
+                  }
+                }}
+                className={`px-4 py-3.5 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-1)] text-[15px] font-medium ${FOCUS_RING} ${
+                  isCaseStudiesActive
+                    ? 'text-[var(--primary)]'
+                    : 'text-[var(--text-primary)]'
+                }`}
+              >
+                {directNavLink.label}
+              </Link>
+
+              <div className="pt-3">
                 <Link
                   href="/clientlogin"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 rounded-full bg-[#FF8101] text-white text-center font-medium"
+                  className={`block w-full py-3 rounded-[var(--radius-pill)] bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] text-center font-medium ${FOCUS_RING}`}
                 >
                   Login
-                </Link>
-                <Link
-                  href="/signup"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 rounded-full border border-ink/20 dark:border-white/20 text-ink dark:text-white text-center font-medium"
-                >
-                  Sign up
                 </Link>
               </div>
             </div>

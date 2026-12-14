@@ -1,431 +1,452 @@
 'use client';
 
-import { useState, useRef, type ReactNode } from 'react';
-import { motion, useInView } from 'motion/react';
+import { useState } from 'react';
+import Link from 'next/link';
 import {
-  ShieldCheck,
-  ArrowRight,
-  Mail,
-  Phone,
-  MapPin,
-  MessageSquare,
-  Building2,
-  User,
-  Server,
-  Lock,
-  Globe,
-  RefreshCw,
-  Award,
   Activity,
-  TrendingDown,
-  ShoppingBag,
-  Code,
-  Terminal,
-  Wifi,
-  Eye,
+  ArrowRight,
+  Check,
+  ChevronRight,
+  FileText,
+  HardDrive,
+  Home,
+  Mail,
+  MapPin,
+  Phone,
+  RefreshCw,
+  Server,
+  User,
 } from 'lucide-react';
 import { Nav } from '@/components/nav';
 import { SiteFooter } from '@/components/footer';
-import ParticleBadge, { GlobalBadgeSpotlight } from '@/components/MagicBadge';
-import { SubpageFeatureCard } from '@/components/SubpageFeatureCard';
-import cloudMgmtIllustration from '@/assets/generated/azure-support-hero.jpg';
-import imgCloudServices from '@/assets/illustration/cloudmanagementicon1.png';
+import { PrimaryButton, SecondaryButton } from '@/components/ui/sp-button';
+import azureHeroIllustration from '@/assets/illustration/azure-hero-3d.png';
+import imgAzureServices from '@/assets/illustration/azure-services-3d.png';
 
-const getImageSrc = (img: any): string => {
+const FOCUS_RING =
+  'focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-solid focus-visible:outline-[var(--focus-ring-color)] focus-visible:outline-offset-[var(--focus-ring-offset)]';
+
+const getImageSrc = (img: unknown): string => {
   if (!img) return '';
   if (typeof img === 'string') return img;
-  if (typeof img === 'object' && 'src' in img) return img.src;
+  if (typeof img === 'object' && img !== null && 'src' in img) {
+    return String((img as { src: string }).src);
+  }
   return String(img);
 };
 
-function Reveal({
-  children,
-  className = '',
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 24 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const serviceCapabilities = [
+  { label: 'Application Migration', icon: RefreshCw },
+  { label: 'Periodic Backups', icon: HardDrive },
+  { label: 'Diagnostics & Health Checks', icon: Activity },
+  { label: 'Multi-OS & Dev Services', icon: Server },
+];
+
+const azureSupportItems = [
+  'Safe migrations to Azure Virtual Machines from any cloud platform',
+  'Assure a secured platform with scalable cost',
+  '24/7/365 monitoring and worldwide technical support',
+  '24/7 technical support from a certified team',
+  '24/7 vigilant monitoring on all services',
+  'Secured and robust infrastructure management',
+];
 
 export default function AzureSupportPage() {
+  const [fullName, setFullName] = useState('');
+  const [workEmail, setWorkEmail] = useState('');
+  const [projectScope, setProjectScope] = useState('');
+  const [errors, setErrors] = useState<{
+    fullName?: string;
+    workEmail?: string;
+    projectScope?: string;
+  }>({});
   const [formSent, setFormSent] = useState(false);
-  const [message, setMessage] = useState('');
-  const azureGridRef = useRef<HTMLDivElement>(null);
-  const industryGridRef = useRef<HTMLDivElement>(null);
 
-  const azureSupportItems = [
-    { num: '01', title: 'Safe migrations to Azure Virtual Machines from any cloud platform', icon: RefreshCw },
-    { num: '02', title: 'Assure a secured platform with scalable cost', icon: TrendingDown },
-    { num: '03', title: '24/7/365 monitoring and worldwide technical support', icon: Globe },
-    { num: '04', title: '24/7 technical support from a certified team', icon: Award },
-    { num: '05', title: '24/7 vigilant monitoring on all services', icon: Eye },
-    { num: '06', title: 'Secured and robust infrastructure management', icon: Lock },
-  ];
-
-  const industryItems = [
-    { name: 'Web Hosting Services', icon: Server },
-    { name: 'Service Providers', icon: Globe },
-    { name: 'E-Commerce Companies', icon: ShoppingBag },
-    { name: 'Software Vendors', icon: Code },
-    { name: 'Web Developers', icon: Terminal },
-    { name: 'ISPs', icon: Wifi },
-  ];
+  const handleQuoteSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const nextErrors: typeof errors = {};
+    if (!fullName.trim()) {
+      nextErrors.fullName = 'Please enter your full name.';
+    }
+    if (!workEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail.trim())) {
+      nextErrors.workEmail = 'Please enter a valid work email address.';
+    }
+    if (!projectScope.trim()) {
+      nextErrors.projectScope = 'Please describe your project scope and requirements.';
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length === 0) {
+      setFormSent(true);
+    }
+  };
 
   return (
-    <main className="bg-cream dark:bg-[var(--sp-bg)] min-h-screen overflow-x-clip transition-colors duration-300">
+    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans flex flex-col">
       <Nav />
 
-      {/* ─── SECTION 1: Azure Support (Hero / Intro) ──────────────────────────── */}
-      <section className="relative pt-32 sm:pt-40 lg:pt-48 pb-16 sm:pb-24 lg:pb-28 overflow-hidden border-b border-ink/10 dark:border-white/10">
-        <div className="relative mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6">
-              <Reveal>
-                <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[72px] leading-[1.04] text-ink dark:text-white tracking-tight">
-                  Azure Support
-                  <span className="text-[#FF8101]">.</span>
-                </h1>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <p className="text-[15px] sm:text-[16px] md:text-[17px] leading-relaxed text-ink/75 dark:text-white/70 max-w-[640px] font-normal">
-                  Microsoft Azure is a cloud computing solution launched by Microsoft and managed at their own data
-                  centers. Like other cloud platforms, it provides software as a service (SaaS), platform as a service
-                  (PaaS), and infrastructure as a service (IaaS). It also supports different programming languages,
-                  tools, and frameworks, including both Microsoft-specific and third-party software and systems.
-                </p>
-              </Reveal>
-
-              <Reveal delay={0.2}>
-                <div className="pt-2 flex flex-wrap items-center gap-4">
-                  <a
-                    href="#services"
-                    className="cursor-morph inline-flex items-center gap-2 rounded-full bg-[#FF8101] text-white px-6 sm:px-7 py-3 text-sm font-semibold hover:bg-[#FF8101]/90 transition-colors"
-                  >
-                    <span>Our Services</span>
-                    <ArrowRight size={15} />
-                  </a>
-                  <a
-                    href="#contact"
-                    className="cursor-morph inline-flex items-center gap-2 rounded-full border border-ink/15 dark:border-white/15 bg-white/50 dark:bg-white/5 px-6 sm:px-7 py-3 text-sm font-medium text-ink dark:text-white hover:border-[#FF8101] hover:text-[#FF8101] dark:hover:border-[#FF8101] dark:hover:text-[#FF8101] transition-colors"
-                  >
-                    <span>Contact Us</span>
-                  </a>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Right Visual Image */}
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <Reveal delay={0.2} className="w-full flex justify-center">
-                <img
-                  src={getImageSrc(cloudMgmtIllustration)}
-                  alt="Microsoft Azure Cloud Support"
-                  className="w-full max-w-[460px] h-auto object-contain transition-transform duration-300 hover:scale-[1.02]"
-                />
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── SECTION 2: Azure Support Services ────────────────────────────────── */}
-      <section id="services" className="py-16 sm:py-20 lg:py-28 bg-white dark:bg-[var(--sp-surface)] border-b border-ink/10 dark:border-white/10">
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
-            {/* Visual Image Column */}
-            <div className="lg:col-span-5 order-2 lg:order-1 flex items-center justify-center">
-              <Reveal delay={0.1} className="w-full flex justify-center">
-                <img
-                  src={getImageSrc(imgCloudServices)}
-                  alt="Azure Support Services"
-                  className="w-full max-w-[340px] sm:max-w-[380px] h-auto object-contain transition-transform duration-300 hover:scale-[1.02]"
-                />
-              </Reveal>
-            </div>
-
-            {/* Content Column */}
-            <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
-              <Reveal>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.08] text-ink dark:text-white tracking-tight">
-                  Azure Support Services
-                  <span className="text-[#FF8101]">.</span>
-                </h2>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <div className="space-y-4 text-[14px] sm:text-[15px] md:text-[16px] leading-relaxed text-muted-foreground dark:text-white/70">
-                  <p>
-                    Microsoft Azure is a flexible cloud platform that can help in different stages of web development
-                    for installation and efficient management of applications extending services across the global
-                    network of Microsoft-managed datacenters. We offer a wide range of services for Azure as we
-                    specialize in migrating applications to the Windows Azure platform.
-                  </p>
-                  <p>
-                    We also maintain your deployments through automated tools that schedule periodic backups,
-                    diagnostics, and health checks to ensure the smooth running of your applications on the Windows
-                    Azure platform. As Microsoft Azure is a group of different service components, it supports a broad
-                    range of operating systems and allows developers to use Azure services for developing and building
-                    applications.
-                  </p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── SECTION 3: Explore your Azure Cloud Support with SupportPRO ──────── */}
-      <section className="py-16 sm:py-20 lg:py-28 bg-cream dark:bg-[var(--sp-bg)] border-b border-ink/10 dark:border-white/10 relative">
-        <GlobalBadgeSpotlight gridRef={azureGridRef} spotlightRadius={400} />
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8 relative z-10">
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
-              <div>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.08] text-ink dark:text-white max-w-[820px] tracking-tight">
-                  Explore your Azure Cloud Support with SupportPRO
-                  <span className="text-[#FF8101]">:</span>
-                </h2>
-              </div>
-              <span className="text-xs font-mono text-muted-foreground dark:text-white/40 shrink-0">
-                6 Comprehensive Service Pillars
+      <main className="flex-1">
+        {/* 1. Compact Internal Page Header + Breadcrumb */}
+        <section className="pt-24 pb-12 lg:pt-28 lg:pb-14 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8 space-y-6">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-xs text-[var(--text-secondary)]"
+            >
+              <Link
+                href="/"
+                className={`inline-flex items-center gap-1.5 hover:text-[var(--primary)] transition-colors rounded ${FOCUS_RING}`}
+              >
+                <Home size={13} aria-hidden="true" />
+                <span>Home</span>
+              </Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <Link
+                href="/#services"
+                className={`hover:text-[var(--primary)] transition-colors rounded ${FOCUS_RING}`}
+              >
+                Services
+              </Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <span aria-current="page" className="font-medium text-[var(--primary)]">
+                Azure Support
               </span>
-            </div>
-          </Reveal>
+            </nav>
 
-          {/* 6 Items — 3-col horizontal grid */}
-          <div ref={azureGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {azureSupportItems.map((item, idx) => (
-              <Reveal key={item.num} delay={0.02 * idx} className="h-full">
-                <SubpageFeatureCard icon={item.icon} title={item.title} />
-              </Reveal>
-            ))}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <h1
+                  className="text-4xl sm:text-[44px] font-normal leading-[1.08] tracking-tight text-[var(--text-primary)]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  Azure Support
+                  <span className="text-[var(--primary)]">.</span>
+                </h1>
+                <p className="text-base leading-relaxed text-[var(--text-secondary)] max-w-[60ch]">
+                  Microsoft Azure is a new Cloud Computing Solution launched by Microsoft and are
+                  managed at their own data centers. Like other cloud platforms, it provides
+                  software as a service (SaaS), platform as a service (PaaS), and infrastructure as
+                  a service (IaaS). It also supports different programming languages, tools, and
+                  frameworks, including both Microsoft-specific, and third party software and
+                  systems.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 flex items-center justify-center">
+                <img
+                  src={getImageSrc(azureHeroIllustration)}
+                  alt="Azure Support"
+                  className="w-full max-w-[380px] h-auto object-contain"
+                />
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── SECTION 5: Contact Us ────────────────────────────────────────────── */}
-      <section id="contact" className="py-16 sm:py-20 lg:py-28 bg-cream dark:bg-[var(--sp-bg)] border-b border-ink/10 dark:border-white/10">
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16">
-            {/* Left Column: Contact Information */}
-            <div className="lg:col-span-5">
-              <Reveal>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.08] text-ink dark:text-white tracking-tight mb-8">
-                  Contact Us
-                  <span className="text-[#FF8101]">.</span>
+        {/* 2. Azure Support Services */}
+        <section
+          id="services"
+          className="py-14 lg:py-16 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6 space-y-4">
+                <h2
+                  className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  Azure Support Services
+                  <span className="text-[var(--primary)]">.</span>
                 </h2>
+                <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+                  Microsoft Azure is a flexible cloud platform that can help in different stages of
+                  web development for installation and efficient management of applications
+                  extending the services across the global network of Microsoft-managed
+                  data-centers. We offer you a wide range of services for Azure as we specialized
+                  in migrating applications to the Windows Azure platform.
+                </p>
+                <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+                  We also maintain your deployments through automated tools that schedule periodic
+                  backups, diagnostics, health checks and ensure the smooth running of the
+                  applications on the Windows Azure platform. As Microsoft Azure is a group of
+                  different service components, it supports a broad range of operating system and
+                  developers can make use of Azure development services for developing and building
+                  applications.
+                </p>
+              </div>
 
-                <div className="space-y-6 sm:space-y-8">
-                  {/* Sales and Support Block */}
-                  <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#151515] p-6">
-                    <h3 className="text-[16px] font-bold text-ink dark:text-white mb-4 flex items-center gap-2">
-                      <Phone size={17} className="text-[#FF8101]" />
-                      Sales and Support
-                    </h3>
-                    <div className="space-y-3 text-[14px]">
-                      <div>
-                        <span className="text-muted-foreground dark:text-white/50 block text-[12px]">Phone:</span>
-                        <a href="tel:18476076123" className="font-medium text-ink dark:text-white hover:text-[#FF8101] transition-colors">
-                          1-(847)-607-6123
-                        </a>
-                      </div>
-                      <div>
-                        <span className="text-muted-foreground dark:text-white/50 block text-[12px]">Sales:</span>
-                        <a href="mailto:sales@supportpro.com" className="font-medium text-ink dark:text-white hover:text-[#FF8101] transition-colors">
-                          sales@supportpro.com
-                        </a>
-                      </div>
-                      <div>
-                        <span className="text-muted-foreground dark:text-white/50 block text-[12px]">Support:</span>
-                        <a href="mailto:support@supportpro.com" className="font-medium text-ink dark:text-white hover:text-[#FF8101] transition-colors">
-                          support@supportpro.com
-                        </a>
-                      </div>
-                      <div>
-                        <span className="text-muted-foreground dark:text-white/50 block text-[12px]">MS Team:</span>
-                        <span className="font-medium text-ink dark:text-white">
-                          support@supportpro.com
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Postal Address Block */}
-                  <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#151515] p-6">
-                    <h3 className="text-[16px] font-bold text-ink dark:text-white mb-3 flex items-center gap-2">
-                      <MapPin size={17} className="text-[#FF8101]" />
-                      Postal Address
-                    </h3>
-                    <p className="text-[14px] leading-relaxed text-ink/80 dark:text-white/80">
-                      1020 Milwaukee Ave, #245,<br />
-                      Deerfield, IL-60015<br />
-                      USA
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Right Column: Contact Quote Form */}
-            <div className="lg:col-span-7">
-              <Reveal delay={0.1}>
-                <div className="rounded-3xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#151515] p-6 sm:p-8 md:p-10">
-                  <div className="mb-6">
-                    <h3 className="text-xl sm:text-2xl font-bold text-ink dark:text-white">
-                      Request For Quote
-                    </h3>
-                  </div>
-
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      setFormSent(true);
-                    }}
-                    className="space-y-4 sm:space-y-5"
-                  >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                      <div className="relative">
-                        <User
-                          className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/30 dark:text-white/30"
-                          size={16}
-                        />
-                        <input
-                          required
-                          suppressHydrationWarning
-                          placeholder="Full name"
-                          className="w-full rounded-2xl border border-ink/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-black/20 pl-11 pr-4 py-3 text-[13px] text-ink dark:text-white outline-none transition-all placeholder:text-ink/35 dark:placeholder:text-white/30 focus:border-[#FF8101]/50 focus:bg-white dark:focus:bg-black/40"
-                        />
-                      </div>
-                      <div className="relative">
-                        <Mail
-                          className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/30 dark:text-white/30"
-                          size={16}
-                        />
-                        <input
-                          required
-                          type="email"
-                          suppressHydrationWarning
-                          placeholder="Work email"
-                          className="w-full rounded-2xl border border-ink/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-black/20 pl-11 pr-4 py-3 text-[13px] text-ink dark:text-white outline-none transition-all placeholder:text-ink/35 dark:placeholder:text-white/30 focus:border-[#FF8101]/50 focus:bg-white dark:focus:bg-black/40"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="relative">
-                      <Building2
-                        size={16}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/30 dark:text-white/30"
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {serviceCapabilities.map((cap) => {
+                  const Icon = cap.icon;
+                  return (
+                    <div
+                      key={cap.label}
+                      className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-5 flex flex-col gap-3"
+                    >
+                      <Icon
+                        size={20}
+                        strokeWidth={1.6}
+                        className="text-[var(--primary)]"
+                        aria-hidden="true"
                       />
-                      <input
-                        placeholder="Company"
-                        suppressHydrationWarning
-                        className="w-full rounded-2xl border border-ink/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-black/20 pl-11 pr-4 py-3 text-[13px] text-ink dark:text-white outline-none transition-all placeholder:text-ink/35 dark:placeholder:text-white/30 focus:border-[#FF8101]/50 focus:bg-white dark:focus:bg-black/40"
-                      />
-                    </div>
-
-                    <div className="relative">
-                      <MessageSquare
-                        className="absolute left-4 top-4 text-ink/30 dark:text-white/30"
-                        size={16}
-                      />
-                      <textarea
-                        required
-                        rows={4}
-                        maxLength={500}
-                        suppressHydrationWarning
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Message"
-                        className="w-full resize-none rounded-2xl border border-ink/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-black/20 pl-11 pr-4 pt-3 pb-8 text-[13px] text-ink dark:text-white outline-none transition-all placeholder:text-ink/35 dark:placeholder:text-white/30 focus:border-[#FF8101]/50 focus:bg-white dark:focus:bg-black/40"
-                      />
-                      <span className="absolute right-4 bottom-3 text-[11px] text-ink/30 dark:text-white/30 font-mono select-none">
-                        {message.length} / 500
+                      <span className="text-sm font-semibold text-[var(--text-primary)] leading-snug">
+                        {cap.label}
                       </span>
                     </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
 
-                    <div className="flex items-center gap-2 text-[12px] text-muted-foreground dark:text-white/60">
-                      <ShieldCheck size={16} className="text-[#FF8101] shrink-0" />
-                      <span>Your information is secure and will never be shared.</span>
+        {/* 3. Explore your Azure Cloud Support with Support PRO */}
+        <section
+          id="includes"
+          className="py-14 lg:py-16 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h2
+                    className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    Explore your Azure Cloud Support with Support PRO
+                    <span className="text-[var(--primary)]">:</span>
+                  </h2>
+                  <a
+                    href="#quote-form"
+                    className={`text-sm font-semibold text-[var(--primary)] hover:underline underline-offset-4 ${FOCUS_RING}`}
+                  >
+                    Request a Quote.
+                  </a>
+                </div>
+
+                <ul className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+                  {azureSupportItems.map((item) => (
+                    <li key={item} className="py-3.5 flex items-center gap-3.5">
+                      <span
+                        className="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Check size={12} strokeWidth={3} />
+                      </span>
+                      <span className="text-base font-medium text-[var(--text-primary)]">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="lg:col-span-5 flex items-center justify-center">
+                <img
+                  src={getImageSrc(imgAzureServices)}
+                  alt="Azure Support Services"
+                  className="w-full max-w-[360px] h-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Contact Us */}
+        <section id="contact" className="py-14 lg:py-16 bg-[var(--bg-base)]">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8 space-y-6">
+            <h2
+              className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Contact Us
+              <span className="text-[var(--primary)]">.</span>
+            </h2>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+              <div className="lg:col-span-5 space-y-4">
+                <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 space-y-3 text-sm">
+                  <h3 className="text-base font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                    <Phone size={16} className="text-[var(--primary)]" aria-hidden="true" />
+                    <span>Sales and Support</span>
+                  </h3>
+                  <div>
+                    <span className="block text-xs text-[var(--text-secondary)]">Phone:</span>
+                    <a
+                      href="tel:18476076123"
+                      className={`font-medium text-[var(--text-primary)] hover:text-[var(--primary)] ${FOCUS_RING}`}
+                    >
+                      1-(847)-607-6123
+                    </a>
+                  </div>
+                  <div>
+                    <span className="block text-xs text-[var(--text-secondary)]">Sales:</span>
+                    <a
+                      href="mailto:sales@supportpro.com"
+                      className={`font-medium text-[var(--text-primary)] hover:text-[var(--primary)] ${FOCUS_RING}`}
+                    >
+                      sales@supportpro.com
+                    </a>
+                  </div>
+                  <div>
+                    <span className="block text-xs text-[var(--text-secondary)]">Support:</span>
+                    <a
+                      href="mailto:support@supportpro.com"
+                      className={`font-medium text-[var(--text-primary)] hover:text-[var(--primary)] ${FOCUS_RING}`}
+                    >
+                      support@supportpro.com
+                    </a>
+                  </div>
+                  <div>
+                    <span className="block text-xs text-[var(--text-secondary)]">MS Team:</span>
+                    <span className="font-medium text-[var(--text-primary)]">
+                      support@supportpro.com{' '}
+                      <span className="text-xs font-normal text-[var(--text-secondary)]">
+                        [verify MS Team address with client]
+                      </span>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 space-y-2 text-sm">
+                  <h3 className="text-base font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                    <MapPin size={16} className="text-[var(--primary)]" aria-hidden="true" />
+                    <span>Postal Address</span>
+                  </h3>
+                  <p className="text-[var(--text-secondary)] leading-relaxed">
+                    1020 Milwaukee Ave, #245,
+                    <br />
+                    Deerfield, IL-60015
+                    <br />
+                    USA
+                  </p>
+                </div>
+              </div>
+
+              <div id="quote-form" className="lg:col-span-7 flex">
+                <div className="w-full h-full rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 flex flex-col">
+                  <form noValidate onSubmit={handleQuoteSubmit} className="flex-1 flex flex-col gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="quote-full-name"
+                          className="block text-sm font-medium text-[var(--text-primary)]"
+                        >
+                          Full name <span className="text-[var(--primary)]" aria-hidden="true">*</span>
+                        </label>
+                        <div className="relative">
+                          <User
+                            size={15}
+                            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]"
+                            aria-hidden="true"
+                          />
+                          <input
+                            id="quote-full-name"
+                            required
+                            value={fullName}
+                            onChange={(e) => {
+                              setFullName(e.target.value);
+                              if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
+                            }}
+                            aria-invalid={Boolean(errors.fullName)}
+                            aria-describedby={errors.fullName ? 'quote-full-name-error' : undefined}
+                            placeholder="Jane Doe"
+                            className={`h-11 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-2)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] ${FOCUS_RING}`}
+                          />
+                        </div>
+                        {errors.fullName && (
+                          <p id="quote-full-name-error" role="alert" className="text-xs text-[var(--primary)]">
+                            {errors.fullName}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="quote-work-email"
+                          className="block text-sm font-medium text-[var(--text-primary)]"
+                        >
+                          Work email <span className="text-[var(--primary)]" aria-hidden="true">*</span>
+                        </label>
+                        <div className="relative">
+                          <Mail
+                            size={15}
+                            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]"
+                            aria-hidden="true"
+                          />
+                          <input
+                            id="quote-work-email"
+                            required
+                            type="email"
+                            value={workEmail}
+                            onChange={(e) => {
+                              setWorkEmail(e.target.value);
+                              if (errors.workEmail) setErrors((prev) => ({ ...prev, workEmail: undefined }));
+                            }}
+                            aria-invalid={Boolean(errors.workEmail)}
+                            aria-describedby={errors.workEmail ? 'quote-work-email-error' : undefined}
+                            placeholder="you@company.com"
+                            className={`h-11 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-2)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] ${FOCUS_RING}`}
+                          />
+                        </div>
+                        {errors.workEmail && (
+                          <p id="quote-work-email-error" role="alert" className="text-xs text-[var(--primary)]">
+                            {errors.workEmail}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
-                    <button
-                      type="submit"
-                      suppressHydrationWarning
-                      className="cursor-morph w-full rounded-full bg-[#FF8101] text-white py-3.5 px-6 text-[14px] font-semibold transition-all hover:bg-[#FF8101]/90 flex items-center justify-center gap-2"
-                    >
-                      {formSent ? 'Request Received' : 'Request For Quote'}
-                      <ArrowRight size={18} />
-                    </button>
+                    <div className="space-y-1.5 flex-1 flex flex-col">
+                      <label
+                        htmlFor="quote-project-scope"
+                        className="block text-sm font-medium text-[var(--text-primary)]"
+                      >
+                        Project scope and requirements{' '}
+                        <span className="text-[var(--primary)]" aria-hidden="true">*</span>
+                      </label>
+                      <div className="relative flex-1 flex">
+                        <FileText
+                          size={15}
+                          className="pointer-events-none absolute left-3.5 top-3.5 text-[var(--text-secondary)]"
+                          aria-hidden="true"
+                        />
+                        <textarea
+                          id="quote-project-scope"
+                          required
+                          rows={4}
+                          value={projectScope}
+                          onChange={(e) => {
+                            setProjectScope(e.target.value);
+                            if (errors.projectScope) setErrors((prev) => ({ ...prev, projectScope: undefined }));
+                          }}
+                          aria-invalid={Boolean(errors.projectScope)}
+                          aria-describedby={errors.projectScope ? 'quote-project-scope-error' : undefined}
+                          placeholder="Share your Azure subscriptions, VM count, and requirements"
+                          className={`w-full flex-1 min-h-[112px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-2)] pl-10 pr-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] ${FOCUS_RING}`}
+                        />
+                      </div>
+                      {errors.projectScope && (
+                        <p id="quote-project-scope-error" role="alert" className="text-xs text-[var(--primary)]">
+                          {errors.projectScope}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="pt-1">
+                      <PrimaryButton type="submit">
+                        <span>{formSent ? 'Request Received' : 'Request For Quote'}</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </PrimaryButton>
+                    </div>
                   </form>
                 </div>
-              </Reveal>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ─── SECTION 6: Industry Solutions ────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 lg:py-28 bg-white dark:bg-[var(--sp-surface)] relative">
-        <GlobalBadgeSpotlight gridRef={industryGridRef} spotlightRadius={400} />
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8 relative z-10">
-          <Reveal>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.08] text-ink dark:text-white tracking-tight">
-              Industry Solutions
-              <span className="text-[#FF8101]">.</span>
-            </h2>
-          </Reveal>
-
-          <div ref={industryGridRef} className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {industryItems.map((ind, i) => {
-              const IndIcon = ind.icon;
-              return (
-                <Reveal key={ind.name} delay={0.04 * i} className="h-full">
-                  <ParticleBadge
-                    enableStars={true}
-                    clickEffect={true}
-                    particleCount={4}
-                    enableTilt={false}
-                    className="h-full rounded-2xl border border-ink/10 dark:border-white/10 bg-cream/40 dark:bg-[#151515] p-5 sm:p-6 flex items-center justify-between gap-4 hover:border-[#FF8101]/40 transition-all cursor-pointer group shadow-sm hover:shadow-md"
-                  >
-                    <div className="flex items-center gap-4 min-w-0 flex-1">
-                      <div className="w-11 h-11 rounded-xl bg-[#FF8101]/10 text-[#FF8101] flex items-center justify-center shrink-0 group-hover:bg-[#FF8101] group-hover:text-white transition-colors duration-200">
-                        <IndIcon size={20} strokeWidth={1} />
-                      </div>
-                      <span className="text-[15px] sm:text-[16px] font-semibold text-ink dark:text-white group-hover:text-[#FF8101] transition-colors leading-snug">
-                        {ind.name}
-                      </span>
-                    </div>
-                    <div className="shrink-0 pl-3">
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-mono font-bold text-[#FF8101] bg-[#FF8101]/10 border border-[#FF8101]/25">
-                        0{i + 1}
-                      </span>
-                    </div>
-                  </ParticleBadge>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <SiteFooter />
-    </main>
+    </div>
   );
 }

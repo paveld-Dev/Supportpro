@@ -1,434 +1,450 @@
 'use client';
 
-import { useState, useRef, type ReactNode } from 'react';
+import { useState } from 'react';
+import Link from 'next/link';
 import {
-  motion,
-  useInView,
-} from 'motion/react';
-import {
-  ShieldCheck,
-  ArrowRight,
-  Mail,
-  Phone,
-  MapPin,
-  MessageSquare,
-  Building2,
-  User,
-  Server,
-  Lock,
-  Globe,
-  Cloud,
-  Cpu,
-  RefreshCw,
-  Award,
-  Zap,
   Activity,
-  GitBranch,
-  TrendingDown,
-  Gauge,
-  Sliders,
-  CheckCircle2,
-  FileCheck,
-  Network,
-  ShoppingBag,
-  Code,
-  Terminal,
-  Wifi,
+  ArrowRight,
+  Check,
+  ChevronRight,
+  FileText,
+  Home,
+  Lock,
+  Mail,
+  MapPin,
+  Phone,
+  RefreshCw,
+  Server,
+  User,
 } from 'lucide-react';
 import { Nav } from '@/components/nav';
 import { SiteFooter } from '@/components/footer';
-import ParticleBadge, { GlobalBadgeSpotlight } from '@/components/MagicBadge';
-import { SubpageFeatureCard } from '@/components/SubpageFeatureCard';
-import imgAwsInfrastructure from '@/assets/generated/aws-management-hero.jpg';
-import imgAwsManagementIcon from '@/assets/illustration/awsmanagementicon.png';
+import { PrimaryButton, SecondaryButton } from '@/components/ui/sp-button';
+import imgAwsInfrastructure from '@/assets/aws-cloud-infrastructure.png';
+import imgAwsManagementIcon from '@/assets/illustration/awsmanagementicon-3d.png';
 
-const getImageSrc = (img: any): string => {
+const FOCUS_RING =
+  'focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-solid focus-visible:outline-[var(--focus-ring-color)] focus-visible:outline-offset-[var(--focus-ring-offset)]';
+
+const getImageSrc = (img: unknown): string => {
   if (!img) return '';
   if (typeof img === 'string') return img;
-  if (typeof img === 'object' && 'src' in img) return img.src;
+  if (typeof img === 'object' && img !== null && 'src' in img) {
+    return String((img as { src: string }).src);
+  }
   return String(img);
 };
 
-function Reveal({
-  children,
-  className = '',
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 24 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const serviceCapabilities = [
+  { label: 'Change & Patch Management', icon: RefreshCw },
+  { label: 'Provisioning & User Access', icon: Server },
+  { label: 'Security & Backups', icon: Lock },
+  { label: 'Server Monitoring Services', icon: Activity },
+];
 
-export default function AWSManagementPage() {
+const awsSupportItems = [
+  'Secured infrastructure setup',
+  'Weekly server audit on all instances',
+  '24/7/365 monitoring and technical support',
+  'Explore and adopt new services from all new cloud provider',
+  'Server optimization of instances',
+  'High-availability cluster setup',
+  'DevOps support for your development team',
+  'Review your setup to save on monthly billing',
+  'Server and infrastructure scalability based on your budget',
+  'Free migration to new cloud infrastructure',
+  'Certified cloud experts',
+  'Setup and maintenance of monitoring and performance tools like New Relic, Dynatrace, and Datadog',
+];
+
+export default function AwsManagementPage() {
+  const [fullName, setFullName] = useState('');
+  const [workEmail, setWorkEmail] = useState('');
+  const [projectScope, setProjectScope] = useState('');
+  const [errors, setErrors] = useState<{
+    fullName?: string;
+    workEmail?: string;
+    projectScope?: string;
+  }>({});
   const [formSent, setFormSent] = useState(false);
-  const [message, setMessage] = useState('');
-  const awsGridRef = useRef<HTMLDivElement>(null);
-  const industryGridRef = useRef<HTMLDivElement>(null);
 
-  const awsExtendsItems = [
-    { num: '01', title: 'Secured infrastructure setup', icon: Lock },
-    { num: '02', title: 'Weekly server audit on all instances', icon: FileCheck },
-    { num: '03', title: '24/7/365 monitoring and technical support', icon: Activity },
-    { num: '04', title: 'Explore and adopt new services from all new cloud provider', icon: Cloud },
-    { num: '05', title: 'Server optimization of instances', icon: Sliders },
-    { num: '06', title: 'High-availability cluster setup', icon: Network },
-    { num: '07', title: 'DevOps support for your development team', icon: GitBranch },
-    { num: '08', title: 'Review your setup to save on monthly billing', icon: TrendingDown },
-    { num: '09', title: 'Server and infrastructure scalability based on your budget', icon: Cpu },
-    { num: '10', title: 'Free migration to new cloud infrastructure', icon: RefreshCw },
-    { num: '11', title: 'Certified cloud experts', icon: Award },
-    { num: '12', title: 'Setup and maintenance of monitoring and performance tools like New Relic, Dynatrace, and Datadog', icon: Gauge },
-  ];
-
-  const industryItems = [
-    { name: 'Web Hosting Services', icon: Server },
-    { name: 'Service Providers', icon: Globe },
-    { name: 'E-Commerce Companies', icon: ShoppingBag },
-    { name: 'Software Vendors', icon: Code },
-    { name: 'Web Developers', icon: Terminal },
-    { name: 'ISPs', icon: Wifi },
-  ];
+  const handleQuoteSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const nextErrors: typeof errors = {};
+    if (!fullName.trim()) {
+      nextErrors.fullName = 'Please enter your full name.';
+    }
+    if (!workEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail.trim())) {
+      nextErrors.workEmail = 'Please enter a valid work email address.';
+    }
+    if (!projectScope.trim()) {
+      nextErrors.projectScope = 'Please describe your project scope and requirements.';
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length === 0) {
+      setFormSent(true);
+    }
+  };
 
   return (
-    <main className="bg-cream dark:bg-[var(--sp-bg)] min-h-screen overflow-x-clip transition-colors duration-300">
+    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans flex flex-col">
       <Nav />
 
-      {/* ─── SECTION 1: AWS Management (Hero / Intro) ──────────────────────────── */}
-      <section className="relative pt-32 sm:pt-40 lg:pt-48 pb-16 sm:pb-24 lg:pb-28 overflow-hidden border-b border-ink/10 dark:border-white/10">
-        <div className="relative mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6">
-              <Reveal>
-                <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[72px] leading-[1.04] text-ink dark:text-white tracking-tight">
+      <main className="flex-1">
+        {/* 1. Compact Internal Page Header + Breadcrumb */}
+        <section className="pt-24 pb-12 lg:pt-28 lg:pb-14 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8 space-y-6">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-xs text-[var(--text-secondary)]"
+            >
+              <Link
+                href="/"
+                className={`inline-flex items-center gap-1.5 hover:text-[var(--primary)] transition-colors rounded ${FOCUS_RING}`}
+              >
+                <Home size={13} aria-hidden="true" />
+                <span>Home</span>
+              </Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <Link
+                href="/#services"
+                className={`hover:text-[var(--primary)] transition-colors rounded ${FOCUS_RING}`}
+              >
+                Services
+              </Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <span aria-current="page" className="font-medium text-[var(--primary)]">
+                AWS Management
+              </span>
+            </nav>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <h1
+                  className="text-4xl sm:text-[44px] font-normal leading-[1.08] tracking-tight text-[var(--text-primary)]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
                   AWS Management
-                  <span className="text-[#FF8101]">.</span>
+                  <span className="text-[var(--primary)]">.</span>
                 </h1>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <p className="text-[15px] sm:text-[16px] md:text-[17px] leading-relaxed text-ink/75 dark:text-white/70 max-w-[620px] font-normal">
-                  SupportPRO provides an AWS Support Service which is packed with AWS certified associates and quality assurance experts who can provide you the best end to end AWS services. Our experienced AWS certified associates help you deploy and create a flexible infrastructure with a comprehensive cost.
+                <p className="text-base leading-relaxed text-[var(--text-secondary)] max-w-[60ch]">
+                  SupportPRO provides an AWS Support Service which is packed with AWS certified
+                  associates and quality assurance experts who can provide you the best end to end
+                  AWS services. Our experienced AWS certified associates help you deploy and create
+                  a flexible infrastructure with a comprehensive cost.
                 </p>
-              </Reveal>
+              </div>
 
-              <Reveal delay={0.2}>
-                <div className="pt-2 flex flex-wrap items-center gap-4">
-                  <a
-                    href="#services"
-                    className="cursor-morph inline-flex items-center gap-2 rounded-full bg-[#FF8101] text-white px-6 sm:px-7 py-3 text-sm font-semibold hover:bg-[#FF8101]/90 transition-colors"
-                  >
-                    <span>Our Services</span>
-                    <ArrowRight size={15} />
-                  </a>
-                  <a
-                    href="#contact"
-                    className="cursor-morph inline-flex items-center gap-2 rounded-full border border-ink/15 dark:border-white/15 bg-white/50 dark:bg-white/5 px-6 sm:px-7 py-3 text-sm font-medium text-ink dark:text-white hover:border-[#FF8101] hover:text-[#FF8101] dark:hover:border-[#FF8101] dark:hover:text-[#FF8101] transition-colors"
-                  >
-                    <span>Contact Us</span>
-                  </a>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Right Visual Image */}
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <Reveal delay={0.2} className="w-full flex justify-center">
+              <div className="lg:col-span-5 flex items-center justify-center">
                 <img
                   src={getImageSrc(imgAwsInfrastructure)}
-                  alt="AWS Cloud Infrastructure"
-                  className="w-full max-w-[480px] h-auto object-contain transition-transform duration-300 hover:scale-[1.02]"
+                  alt="AWS Management"
+                  className="w-full max-w-[380px] h-auto object-contain"
                 />
-              </Reveal>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── SECTION 2: AWS Management Services ─────────────────────────────────── */}
-      <section id="services" className="py-16 sm:py-20 lg:py-28 bg-white dark:bg-[var(--sp-surface)] border-b border-ink/10 dark:border-white/10">
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
-            {/* Visual Image Column */}
-            <div className="lg:col-span-5 order-2 lg:order-1 flex items-center justify-center">
-              <Reveal delay={0.1} className="w-full flex justify-center">
+        {/* 2. AWS Management Services */}
+        <section
+          id="services"
+          className="py-14 lg:py-16 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6 space-y-4">
+                <h2
+                  className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  AWS Management Services
+                  <span className="text-[var(--primary)]">.</span>
+                </h2>
+                <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+                  AWS Management services provide simple and efficient means to manage the AWS
+                  infrastructure and provides Enterprise-level AWS Support coverage so that you
+                  can focus on the applications. With Amazon Managed Services, one can reduce
+                  operational overhead and risk. Our Amazon Managed Services with certified
+                  associates automates the most common activities like a change in requests, patch
+                  management, provisioning, user access management, security, backup, and server
+                  monitoring services.
+                </p>
+              </div>
+
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {serviceCapabilities.map((cap) => {
+                  const Icon = cap.icon;
+                  return (
+                    <div
+                      key={cap.label}
+                      className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-5 flex flex-col gap-3"
+                    >
+                      <Icon
+                        size={20}
+                        strokeWidth={1.6}
+                        className="text-[var(--primary)]"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-semibold text-[var(--text-primary)] leading-snug">
+                        {cap.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Our AWS Support Service extends to */}
+        <section
+          id="includes"
+          className="py-14 lg:py-16 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h2
+                    className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    Our AWS Support Service extends to
+                    <span className="text-[var(--primary)]">:</span>
+                  </h2>
+                  <a
+                    href="#quote-form"
+                    className={`text-sm font-semibold text-[var(--primary)] hover:underline underline-offset-4 ${FOCUS_RING}`}
+                  >
+                    Request a Quote.
+                  </a>
+                </div>
+
+                <ul className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+                  {awsSupportItems.map((item) => (
+                    <li key={item} className="py-3.5 flex items-center gap-3.5">
+                      <span
+                        className="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Check size={12} strokeWidth={3} />
+                      </span>
+                      <span className="text-base font-medium text-[var(--text-primary)]">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="lg:col-span-5 flex items-center justify-center">
                 <img
                   src={getImageSrc(imgAwsManagementIcon)}
                   alt="AWS Management Services"
-                  className="w-full max-w-[340px] sm:max-w-[380px] h-auto object-contain transition-transform duration-300 hover:scale-[1.02]"
+                  className="w-full max-w-[360px] h-auto object-contain"
                 />
-              </Reveal>
-            </div>
-
-            {/* Content Column */}
-            <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
-              <Reveal>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.08] text-ink dark:text-white tracking-tight">
-                  AWS Management Services
-                  <span className="text-[#FF8101]">.</span>
-                </h2>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <p className="text-[14px] sm:text-[15px] md:text-[16px] leading-relaxed text-muted-foreground dark:text-white/70">
-                  AWS Management services provide simple and efficient means to manage the AWS infrastructure and provides Enterprise-level AWS Support coverage so that you can focus on the applications. With Amazon Managed Services, one can reduce operational overhead and risk. Our Amazon Managed Services with certified associates automates the most common activities like a change in requests, patch management, provisioning, user access management, security, backup, and server monitoring services.
-                </p>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── SECTION 3: Our AWS Support Service extends to ─────────────────────── */}
-      <section className="py-16 sm:py-20 lg:py-28 bg-cream dark:bg-[var(--sp-bg)] border-b border-ink/10 dark:border-white/10 relative">
-        <GlobalBadgeSpotlight gridRef={awsGridRef} spotlightRadius={400} />
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8 relative z-10">
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
-              <div>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.08] text-ink dark:text-white max-w-[820px] tracking-tight">
-                  Our AWS Support Service extends to
-                  <span className="text-[#FF8101]">:</span>
-                </h2>
               </div>
-              <span className="text-xs font-mono text-muted-foreground dark:text-white/40 shrink-0">
-                12 Comprehensive Service Pillars
-              </span>
             </div>
-          </Reveal>
-
-          {/* 12 Items — 3-col horizontal grid */}
-          <div ref={awsGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {awsExtendsItems.map((item, idx) => (
-              <Reveal key={item.num} delay={0.02 * idx} className="h-full">
-                <SubpageFeatureCard icon={item.icon} title={item.title} />
-              </Reveal>
-            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── SECTION 5: Contact Us ─────────────────────────────────────────────── */}
-      <section id="contact" className="py-16 sm:py-20 lg:py-28 bg-cream dark:bg-[var(--sp-bg)] border-b border-ink/10 dark:border-white/10">
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16">
-            {/* Left Column: Contact Information */}
-            <div className="lg:col-span-5">
-              <Reveal>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.08] text-ink dark:text-white tracking-tight mb-8">
-                  Contact Us
-                  <span className="text-[#FF8101]">.</span>
-                </h2>
+        {/* 4. Contact Us */}
+        <section id="contact" className="py-14 lg:py-16 bg-[var(--bg-base)]">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8 space-y-6">
+            <h2
+              className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Contact Us
+              <span className="text-[var(--primary)]">.</span>
+            </h2>
 
-                <div className="space-y-6 sm:space-y-8">
-                  {/* Sales and Support Block */}
-                  <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#151515] p-6">
-                    <h3 className="text-[16px] font-bold text-ink dark:text-white mb-4 flex items-center gap-2">
-                      <Phone size={17} className="text-[#FF8101]" />
-                      Sales and Support
-                    </h3>
-                    <div className="space-y-3 text-[14px]">
-                      <div>
-                        <span className="text-muted-foreground dark:text-white/50 block text-[12px]">Phone:</span>
-                        <a href="tel:18476076123" className="font-medium text-ink dark:text-white hover:text-[#FF8101] transition-colors">
-                          1-(847)-607-6123
-                        </a>
-                      </div>
-                      <div>
-                        <span className="text-muted-foreground dark:text-white/50 block text-[12px]">Sales:</span>
-                        <a href="mailto:sales@supportpro.com" className="font-medium text-ink dark:text-white hover:text-[#FF8101] transition-colors">
-                          sales@supportpro.com
-                        </a>
-                      </div>
-                      <div>
-                        <span className="text-muted-foreground dark:text-white/50 block text-[12px]">Support:</span>
-                        <a href="mailto:support@supportpro.com" className="font-medium text-ink dark:text-white hover:text-[#FF8101] transition-colors">
-                          support@supportpro.com
-                        </a>
-                      </div>
-                      <div>
-                        <span className="text-muted-foreground dark:text-white/50 block text-[12px]">MS Team:</span>
-                        <span className="font-medium text-ink dark:text-white">
-                          support@supportpro.com
-                        </span>
-                      </div>
-                    </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+              <div className="lg:col-span-5 space-y-4">
+                <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 space-y-3 text-sm">
+                  <h3 className="text-base font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                    <Phone size={16} className="text-[var(--primary)]" aria-hidden="true" />
+                    <span>Sales and Support</span>
+                  </h3>
+                  <div>
+                    <span className="block text-xs text-[var(--text-secondary)]">Phone:</span>
+                    <a
+                      href="tel:18476076123"
+                      className={`font-medium text-[var(--text-primary)] hover:text-[var(--primary)] ${FOCUS_RING}`}
+                    >
+                      1-(847)-607-6123
+                    </a>
                   </div>
-
-                  {/* Postal Address Block */}
-                  <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#151515] p-6">
-                    <h3 className="text-[16px] font-bold text-ink dark:text-white mb-3 flex items-center gap-2">
-                      <MapPin size={17} className="text-[#FF8101]" />
-                      Postal Address
-                    </h3>
-                    <p className="text-[14px] leading-relaxed text-ink/80 dark:text-white/80">
-                      1020 Milwaukee Ave, #245,<br />
-                      Deerfield, IL-60015<br />
-                      USA
-                    </p>
+                  <div>
+                    <span className="block text-xs text-[var(--text-secondary)]">Sales:</span>
+                    <a
+                      href="mailto:sales@supportpro.com"
+                      className={`font-medium text-[var(--text-primary)] hover:text-[var(--primary)] ${FOCUS_RING}`}
+                    >
+                      sales@supportpro.com
+                    </a>
+                  </div>
+                  <div>
+                    <span className="block text-xs text-[var(--text-secondary)]">Support:</span>
+                    <a
+                      href="mailto:support@supportpro.com"
+                      className={`font-medium text-[var(--text-primary)] hover:text-[var(--primary)] ${FOCUS_RING}`}
+                    >
+                      support@supportpro.com
+                    </a>
+                  </div>
+                  <div>
+                    <span className="block text-xs text-[var(--text-secondary)]">MS Team:</span>
+                    <span className="font-medium text-[var(--text-primary)]">
+                      support@supportpro.com{' '}
+                      <span className="text-xs font-normal text-[var(--text-secondary)]">
+                        [verify MS Team address with client]
+                      </span>
+                    </span>
                   </div>
                 </div>
-              </Reveal>
-            </div>
 
-            {/* Right Column: Contact Quote Form */}
-            <div className="lg:col-span-7">
-              <Reveal delay={0.1}>
-                <div className="rounded-3xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#151515] p-6 sm:p-8 md:p-10">
-                  <div className="mb-6">
-                    <h3 className="text-xl sm:text-2xl font-bold text-ink dark:text-white">
-                      Request For Quote
-                    </h3>
-                  </div>
+                <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 space-y-2 text-sm">
+                  <h3 className="text-base font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                    <MapPin size={16} className="text-[var(--primary)]" aria-hidden="true" />
+                    <span>Postal Address</span>
+                  </h3>
+                  <p className="text-[var(--text-secondary)] leading-relaxed">
+                    1020 Milwaukee Ave, #245,
+                    <br />
+                    Deerfield, IL-60015
+                    <br />
+                    USA
+                  </p>
+                </div>
+              </div>
 
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      setFormSent(true);
-                    }}
-                    className="space-y-4 sm:space-y-5"
-                  >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                      <div className="relative">
-                        <User
-                          className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/30 dark:text-white/30"
-                          size={16}
+              <div id="quote-form" className="lg:col-span-7 flex">
+                <div className="w-full h-full rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 flex flex-col">
+                  <form noValidate onSubmit={handleQuoteSubmit} className="flex-1 flex flex-col gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="quote-full-name"
+                          className="block text-sm font-medium text-[var(--text-primary)]"
+                        >
+                          Full name <span className="text-[var(--primary)]" aria-hidden="true">*</span>
+                        </label>
+                        <div className="relative">
+                          <User
+                            size={15}
+                            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]"
+                            aria-hidden="true"
+                          />
+                          <input
+                            id="quote-full-name"
+                            required
+                            value={fullName}
+                            onChange={(e) => {
+                              setFullName(e.target.value);
+                              if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
+                            }}
+                            aria-invalid={Boolean(errors.fullName)}
+                            aria-describedby={errors.fullName ? 'quote-full-name-error' : undefined}
+                            placeholder="Jane Doe"
+                            className={`h-11 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-2)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] ${FOCUS_RING}`}
+                          />
+                        </div>
+                        {errors.fullName && (
+                          <p id="quote-full-name-error" role="alert" className="text-xs text-[var(--primary)]">
+                            {errors.fullName}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="quote-work-email"
+                          className="block text-sm font-medium text-[var(--text-primary)]"
+                        >
+                          Work email <span className="text-[var(--primary)]" aria-hidden="true">*</span>
+                        </label>
+                        <div className="relative">
+                          <Mail
+                            size={15}
+                            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]"
+                            aria-hidden="true"
+                          />
+                          <input
+                            id="quote-work-email"
+                            required
+                            type="email"
+                            value={workEmail}
+                            onChange={(e) => {
+                              setWorkEmail(e.target.value);
+                              if (errors.workEmail) setErrors((prev) => ({ ...prev, workEmail: undefined }));
+                            }}
+                            aria-invalid={Boolean(errors.workEmail)}
+                            aria-describedby={errors.workEmail ? 'quote-work-email-error' : undefined}
+                            placeholder="you@company.com"
+                            className={`h-11 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-2)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] ${FOCUS_RING}`}
+                          />
+                        </div>
+                        {errors.workEmail && (
+                          <p id="quote-work-email-error" role="alert" className="text-xs text-[var(--primary)]">
+                            {errors.workEmail}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5 flex-1 flex flex-col">
+                      <label
+                        htmlFor="quote-project-scope"
+                        className="block text-sm font-medium text-[var(--text-primary)]"
+                      >
+                        Project scope and requirements{' '}
+                        <span className="text-[var(--primary)]" aria-hidden="true">*</span>
+                      </label>
+                      <div className="relative flex-1 flex">
+                        <FileText
+                          size={15}
+                          className="pointer-events-none absolute left-3.5 top-3.5 text-[var(--text-secondary)]"
+                          aria-hidden="true"
                         />
-                        <input
+                        <textarea
+                          id="quote-project-scope"
                           required
-                          suppressHydrationWarning
-                          placeholder="Full name"
-                          className="w-full rounded-2xl border border-ink/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-black/20 pl-11 pr-4 py-3 text-[13px] text-ink dark:text-white outline-none transition-all placeholder:text-ink/35 dark:placeholder:text-white/30 focus:border-[#FF8101]/50 focus:bg-white dark:focus:bg-black/40"
+                          rows={4}
+                          value={projectScope}
+                          onChange={(e) => {
+                            setProjectScope(e.target.value);
+                            if (errors.projectScope) setErrors((prev) => ({ ...prev, projectScope: undefined }));
+                          }}
+                          aria-invalid={Boolean(errors.projectScope)}
+                          aria-describedby={errors.projectScope ? 'quote-project-scope-error' : undefined}
+                          placeholder="Share your AWS accounts, instance count, and requirements"
+                          className={`w-full flex-1 min-h-[112px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-2)] pl-10 pr-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] ${FOCUS_RING}`}
                         />
                       </div>
-                      <div className="relative">
-                        <Mail
-                          className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/30 dark:text-white/30"
-                          size={16}
-                        />
-                        <input
-                          required
-                          type="email"
-                          suppressHydrationWarning
-                          placeholder="Work email"
-                          className="w-full rounded-2xl border border-ink/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-black/20 pl-11 pr-4 py-3 text-[13px] text-ink dark:text-white outline-none transition-all placeholder:text-ink/35 dark:placeholder:text-white/30 focus:border-[#FF8101]/50 focus:bg-white dark:focus:bg-black/40"
-                        />
-                      </div>
+                      {errors.projectScope && (
+                        <p id="quote-project-scope-error" role="alert" className="text-xs text-[var(--primary)]">
+                          {errors.projectScope}
+                        </p>
+                      )}
                     </div>
 
-                    <div className="relative">
-                      <Building2
-                        size={16}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/30 dark:text-white/30"
-                      />
-                      <input
-                        placeholder="Company"
-                        suppressHydrationWarning
-                        className="w-full rounded-2xl border border-ink/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-black/20 pl-11 pr-4 py-3 text-[13px] text-ink dark:text-white outline-none transition-all placeholder:text-ink/35 dark:placeholder:text-white/30 focus:border-[#FF8101]/50 focus:bg-white dark:focus:bg-black/40"
-                      />
+                    <div className="pt-1">
+                      <PrimaryButton type="submit">
+                        <span>{formSent ? 'Request Received' : 'Request For Quote'}</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </PrimaryButton>
                     </div>
-
-                    <div className="relative">
-                      <MessageSquare
-                        className="absolute left-4 top-4 text-ink/30 dark:text-white/30"
-                        size={16}
-                      />
-                      <textarea
-                        required
-                        rows={4}
-                        maxLength={500}
-                        suppressHydrationWarning
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Message"
-                        className="w-full resize-none rounded-2xl border border-ink/10 dark:border-white/10 bg-[#FAFAFA] dark:bg-black/20 pl-11 pr-4 pt-3 pb-8 text-[13px] text-ink dark:text-white outline-none transition-all placeholder:text-ink/35 dark:placeholder:text-white/30 focus:border-[#FF8101]/50 focus:bg-white dark:focus:bg-black/40"
-                      />
-                      <span className="absolute right-4 bottom-3 text-[11px] text-ink/30 dark:text-white/30 font-mono select-none">
-                        {message.length} / 500
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-[12px] text-muted-foreground dark:text-white/60">
-                      <ShieldCheck size={16} className="text-[#FF8101] shrink-0" />
-                      <span>Your information is secure and will never be shared.</span>
-                    </div>
-
-                    <button
-                      type="submit"
-                      suppressHydrationWarning
-                      className="cursor-morph w-full rounded-full bg-[#FF8101] text-white py-3.5 px-6 text-[14px] font-semibold transition-all hover:bg-[#FF8101]/90 flex items-center justify-center gap-2"
-                    >
-                      {formSent ? 'Request Received' : 'Request For Quote'}
-                      <ArrowRight size={18} />
-                    </button>
                   </form>
                 </div>
-              </Reveal>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* ─── SECTION 6: Industry Solutions ─────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 lg:py-28 bg-white dark:bg-[var(--sp-surface)] relative">
-        <GlobalBadgeSpotlight gridRef={industryGridRef} spotlightRadius={400} />
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8 relative z-10">
-          <Reveal>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.08] text-ink dark:text-white tracking-tight">
-              Industry Solutions
-              <span className="text-[#FF8101]">.</span>
-            </h2>
-          </Reveal>
-
-          <div ref={industryGridRef} className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {industryItems.map((ind, i) => {
-              const IndIcon = ind.icon;
-              return (
-                <Reveal key={ind.name} delay={0.04 * i} className="h-full">
-                  <ParticleBadge
-                    enableStars={true}
-                    clickEffect={true}
-                    particleCount={4}
-                    enableTilt={false}
-                    className="h-full rounded-2xl border border-ink/10 dark:border-white/10 bg-cream/40 dark:bg-[#151515] p-5 sm:p-6 flex items-center justify-between gap-4 hover:border-[#FF8101]/40 transition-all cursor-pointer group shadow-sm hover:shadow-md"
-                  >
-                    <div className="flex items-center gap-4 min-w-0 flex-1">
-                      <div className="w-11 h-11 rounded-xl bg-[#FF8101]/10 text-[#FF8101] flex items-center justify-center shrink-0 group-hover:bg-[#FF8101] group-hover:text-white transition-colors duration-200">
-                        <IndIcon size={20} strokeWidth={1} />
-                      </div>
-                      <span className="text-[15px] sm:text-[16px] font-semibold text-ink dark:text-white group-hover:text-[#FF8101] transition-colors leading-snug">
-                        {ind.name}
-                      </span>
-                    </div>
-                    <div className="shrink-0 pl-3">
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-mono font-bold text-[#FF8101] bg-[#FF8101]/10 border border-[#FF8101]/25">
-                        0{i + 1}
-                      </span>
-                    </div>
-                  </ParticleBadge>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── SECTIONS 7, 8, 9: About Us, Popular Plans, Legal / Footer ─────────── */}
       <SiteFooter />
-    </main>
+    </div>
   );
 }
