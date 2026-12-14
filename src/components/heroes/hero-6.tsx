@@ -84,7 +84,7 @@ export function HeroSection6() {
 
   // 5. Stage Background Color: fades smoothly on scroll, adapting dynamically to active theme
   const scrollPhase = useTransform(scrollYProgress, [0, 0.47, 0.65, 1], [0, 0, 1, 1]);
-  const darkBackground = useTransform(scrollPhase, [0, 1], ['#0A0D12', '#0A0A0A']);
+  const darkBackground = useTransform(scrollPhase, [0, 1], ['#0A0A0A', '#0A0A0A']);
   const lightBackground = useTransform(scrollPhase, [0, 1], ['#FDFAF5', '#F5EFE6']);
   const stageBackground = isDark ? darkBackground : lightBackground;
 
@@ -123,13 +123,13 @@ export function HeroSection6() {
   return (
     <section
       ref={outerSectionRef}
-      className="relative w-full h-[440vh] max-md:h-[360vh] bg-[#FDFAF5] dark:bg-[#0A0D12] transition-colors duration-300"
+      className="relative w-full h-[440vh] max-md:h-[360vh] bg-[#FDFAF5] dark:bg-[#0A0A0A] transition-colors duration-300"
       aria-label="SupportPRO Global Infrastructure Hero Section"
     >
       {/* Pinned Stage: full-viewport stage (height: 100svh, position: sticky, top: 0) */}
       <motion.div
         ref={stageRef}
-        className="sticky top-0 h-[100svh] w-full flex flex-col justify-between overflow-clip isolate text-ink dark:text-white select-none transition-colors duration-300 bg-[#FDFAF5] dark:bg-[#0A0D12]"
+        className="sticky top-0 h-[100svh] w-full flex flex-col justify-between overflow-clip isolate text-ink dark:text-white select-none transition-colors duration-300 bg-[#FDFAF5] dark:bg-[#0A0A0A]"
       >
         {/* Deep space starfield background (dark mode only) */}
         <div className="absolute inset-0 pointer-events-none hidden dark:block" aria-hidden="true">
@@ -273,7 +273,7 @@ export function HeroSection6() {
 
         {/* Gradient edge bridge at bottom of pinned stage (positioned behind marquee) */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-b from-transparent to-[#FDFAF5] dark:to-[#0A0D12] pointer-events-none z-10"
+          className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-b from-transparent to-[#FDFAF5] dark:to-[#0A0A0A] pointer-events-none z-10"
           aria-hidden="true"
         />
       </motion.div>

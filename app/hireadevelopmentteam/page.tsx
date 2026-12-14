@@ -19,7 +19,7 @@ import {
 import { Nav } from '@/components/nav';
 import { SiteFooter } from '@/components/footer';
 import ParticleBadge, { GlobalBadgeSpotlight } from '@/components/MagicBadge';
-import imgHireDeveloperTeam from '@/assets/hire-developer-team.png';
+import imgHireDeveloperTeam from '@/assets/generated/hireadevelopmentteam-hero.jpg';
 
 const getImageSrc = (img: any): string => {
   if (!img) return '';
@@ -417,31 +417,6 @@ export default function HireADevelopmentTeamPage() {
                   className="cursor-morph inline-flex items-center justify-center rounded-full bg-[#008000] text-white px-7 py-2.5 text-xs sm:text-sm font-semibold hover:bg-[#007000] transition-colors"
                 >
                   Add To Cart
-                </a>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ─── SECTION 4: Custom Plan CTA ───────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-white dark:bg-[var(--sp-surface)] border-b border-ink/10 dark:border-white/10">
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8">
-          <Reveal>
-            <div className="rounded-3xl border border-ink/10 dark:border-white/10 bg-cream/50 dark:bg-[#141414] p-8 sm:p-12 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
-              <div className="max-w-[600px]">
-                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl leading-tight text-ink dark:text-white tracking-tight">
-                  Are You Looking For A Custom Plan?
-                </h2>
-              </div>
-
-              <div className="shrink-0">
-                <a
-                  href="#contact"
-                  className="cursor-morph inline-flex items-center gap-2 rounded-full bg-[#FF8101] text-white px-8 py-4 text-sm font-semibold hover:bg-[#FF8101]/90 transition-all"
-                >
-                  <span>Request For Quote</span>
-                  <ArrowRight size={16} />
                 </a>
               </div>
             </div>

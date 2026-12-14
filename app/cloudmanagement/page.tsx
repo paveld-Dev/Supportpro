@@ -31,7 +31,8 @@ import {
 import { Nav } from '@/components/nav';
 import { SiteFooter } from '@/components/footer';
 import ParticleBadge, { GlobalBadgeSpotlight } from '@/components/MagicBadge';
-import cloudMgmtIllustration from '@/assets/illustration/cloudmanagementicon.png';
+import { SubpageFeatureCard } from '@/components/SubpageFeatureCard';
+import cloudMgmtIllustration from '@/assets/generated/cloudmanagement-hero.jpg';
 import imgCloudServices from '@/assets/illustration/cloudmanagementicon1.png';
 
 const getImageSrc = (img: any): string => {
@@ -208,25 +209,10 @@ export default function CloudManagementPage() {
           </Reveal>
 
           {/* 7 Items Editorial Grid */}
-          <div ref={solutionGridRef} className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div ref={solutionGridRef} className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {solutionItems.map((item, idx) => (
               <Reveal key={item.num} delay={0.05 * idx} className="h-full">
-                <ParticleBadge
-                  enableStars={true}
-                  clickEffect={true}
-                  particleCount={5}
-                  enableTilt={false}
-                  className="h-full rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#151515] p-6 sm:p-7 flex flex-col justify-between hover:border-[#FF8101]/40 transition-colors"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="text-[13px] font-mono font-bold text-[#FF8101] bg-[#FF8101]/10 px-2.5 py-1 rounded-full shrink-0">
-                      {item.num}
-                    </span>
-                    <h3 className="text-[15px] sm:text-[16px] font-semibold text-ink dark:text-white leading-snug">
-                      {item.title}
-                    </h3>
-                  </div>
-                </ParticleBadge>
+                <SubpageFeatureCard icon={Cloud} title={item.title} />
               </Reveal>
             ))}
 
@@ -353,26 +339,6 @@ export default function CloudManagementPage() {
             </div>
           </Reveal>
 
-          {/* Custom Plan Inquiry - Highlighted RFQ */}
-          <Reveal delay={0.2}>
-            <div className="mt-8 rounded-3xl border-2 border-[#FF8101]/40 bg-gradient-to-br from-[#FF8101]/10 via-[#FF8101]/[0.03] to-transparent dark:from-[#FF8101]/15 dark:via-[#141414] dark:to-[#101010] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden shadow-lg shadow-[#FF8101]/5">
-              <div className="space-y-1.5 z-10 max-w-xl">
-                <h3 className="text-lg sm:text-xl font-bold text-ink dark:text-white">
-                  Looking For A Custom Plan?
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground dark:text-white/70 leading-relaxed">
-                  Tailored SLAs, dedicated systems engineering, and custom instance pricing suited to your multi-cloud architecture.
-                </p>
-              </div>
-              <a
-                href="#contact"
-                className="cursor-morph z-10 shrink-0 inline-flex items-center gap-2 rounded-full bg-[#FF8101] text-white px-7 py-3.5 text-sm font-semibold hover:bg-[#FF8101]/90 shadow-md shadow-[#FF8101]/20 transition-all hover:gap-3"
-              >
-                <span>Request For Quote</span>
-                <ArrowRight size={15} />
-              </a>
-            </div>
-          </Reveal>
         </div>
       </section>
 

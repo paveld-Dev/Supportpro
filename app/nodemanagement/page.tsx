@@ -32,7 +32,8 @@ import {
 import { Nav } from '@/components/nav';
 import { SiteFooter } from '@/components/footer';
 import ParticleBadge, { GlobalBadgeSpotlight } from '@/components/MagicBadge';
-import imgNodeVirtualization from '@/assets/node-server-virtualization.png';
+import { SubpageFeatureCard } from '@/components/SubpageFeatureCard';
+import imgNodeVirtualization from '@/assets/generated/nodemanagement-hero.jpg';
 import imgNodeManagementIcon from '@/assets/illustration/nodemanagementicon.png';
 
 const getImageSrc = (img: any): string => {
@@ -200,40 +201,12 @@ export default function NodeManagementPage() {
       <section className="py-16 sm:py-20 lg:py-28 bg-cream dark:bg-[var(--sp-bg)] border-b border-ink/10 dark:border-white/10 relative">
         <GlobalBadgeSpotlight gridRef={featureGridRef} spotlightRadius={400} />
         <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8 relative z-10">
-          <div ref={featureGridRef} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {featureItems.map((item, idx) => {
-              const IconComp = item.icon;
-              return (
-                <Reveal key={item.num} delay={0.03 * idx} className="h-full">
-                  <ParticleBadge
-                    enableStars={true}
-                    clickEffect={true}
-                    particleCount={4}
-                    enableTilt={false}
-                    className="relative w-full h-full min-h-[220px] sm:min-h-[240px] rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#151515] p-6 flex flex-col justify-between hover:border-[#FF8101]/40 transition-all duration-300 shadow-sm hover:shadow-lg group cursor-pointer !items-stretch !justify-between"
-                  >
-                    <div className="w-full h-full flex flex-col justify-between">
-                      {/* Top Row: Icon at Left End & Number at Right End */}
-                      <div className="w-full flex items-center justify-between">
-                        <div className="w-12 h-12 rounded-2xl bg-[#FF8101]/10 text-[#FF8101] flex items-center justify-center shrink-0 border border-[#FF8101]/15 group-hover:bg-[#FF8101] group-hover:text-white transition-all duration-300 shadow-sm">
-                          <IconComp size={24} strokeWidth={1} />
-                        </div>
-                        <span className="text-sm font-mono font-bold text-ink/40 dark:text-white/40 group-hover:text-[#FF8101] transition-colors select-none">
-                          {item.num}
-                        </span>
-                      </div>
-
-                      {/* Bottom: Text */}
-                      <div className="w-full mt-auto pt-6">
-                        <h3 className="text-[15px] sm:text-[16px] font-semibold text-ink dark:text-white leading-snug tracking-tight group-hover:text-[#FF8101] transition-colors">
-                          {item.title}
-                        </h3>
-                      </div>
-                    </div>
-                  </ParticleBadge>
-                </Reveal>
-              );
-            })}
+          <div ref={featureGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {featureItems.map((item, idx) => (
+              <Reveal key={item.num} delay={0.03 * idx} className="h-full">
+                <SubpageFeatureCard icon={item.icon} title={item.title} />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -339,31 +312,6 @@ export default function NodeManagementPage() {
                   Add To Cart
                 </a>
               </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ─── SECTION 5: Custom Plan CTA ─────────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-cream dark:bg-[var(--sp-bg)] border-b border-ink/10 dark:border-white/10">
-        <div className="mx-auto max-w-[1152px] px-5 md:px-6 lg:px-8">
-          <Reveal>
-            <div className="rounded-3xl border-2 border-[#FF8101]/40 bg-gradient-to-br from-[#FF8101]/10 via-[#FF8101]/[0.03] to-transparent dark:from-[#FF8101]/15 dark:via-[#141414] dark:to-[#101010] p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden shadow-lg shadow-[#FF8101]/5">
-              <div className="space-y-1.5 z-10 max-w-xl">
-                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-ink dark:text-white tracking-tight">
-                  Looking For A Custom Plan?
-                </h2>
-                <p className="text-xs sm:text-sm text-muted-foreground dark:text-white/70 leading-relaxed">
-                  Tailored virtualization topologies, dedicated Hypervisor engineering, multi-cluster management, and custom container volume pricing.
-                </p>
-              </div>
-              <a
-                href="#contact"
-                className="cursor-morph z-10 shrink-0 inline-flex items-center gap-2 rounded-full bg-[#FF8101] text-white px-7 py-3.5 text-sm font-semibold hover:bg-[#FF8101]/90 shadow-md shadow-[#FF8101]/20 transition-all hover:gap-3"
-              >
-                <span>Request For Quote</span>
-                <ArrowRight size={15} />
-              </a>
             </div>
           </Reveal>
         </div>

@@ -208,7 +208,7 @@ function Word({
 
 function Hero() {
   return (
-    <Suspense fallback={<div className="min-h-[100svh] w-full bg-[#0A0D12]" />}>
+    <Suspense fallback={<div className="min-h-[100svh] w-full bg-[#0A0A0A]" />}>
       <HeroWrapper />
     </Suspense>
   );
