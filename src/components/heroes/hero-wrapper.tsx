@@ -67,7 +67,7 @@ export function HeroWrapper({ initialHero }: { initialHero?: number }) {
     if (fromUrl && [1, 2, 3, 4, 5, 6].includes(Number(fromUrl))) {
       return Number(fromUrl);
     }
-    return 1;
+    return 6;
   });
 
   // Sync with searchParams and saved localStorage selection after hydration
