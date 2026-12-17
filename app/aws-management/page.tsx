@@ -1,0 +1,276 @@
+﻿'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import {
+  Activity,
+  ArrowRight,
+  Check,
+  ChevronRight,
+  FileText,
+  Home,
+  Lock,
+  Mail,
+  MapPin,
+  Phone,
+  RefreshCw,
+  Server,
+  User,
+} from 'lucide-react';
+import { Nav } from '@/components/nav';
+import { SiteFooter } from '@/components/footer';
+import { QuoteRequestForm } from '@/components/quote-request-form';
+import { PrimaryButton, SecondaryButton } from '@/components/ui/sp-button';
+import imgAwsInfrastructure from '@/assets/aws-cloud-infrastructure.png';
+import imgAwsManagementIcon from '@/assets/illustration/awsmanagementicon-3d.png';
+
+const FOCUS_RING =
+  'focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-solid focus-visible:outline-[var(--focus-ring-color)] focus-visible:outline-offset-[var(--focus-ring-offset)]';
+
+const getImageSrc = (img: unknown): string => {
+  if (!img) return '';
+  if (typeof img === 'string') return img;
+  if (typeof img === 'object' && img !== null && 'src' in img) {
+    return String((img as { src: string }).src);
+  }
+  return String(img);
+};
+
+const serviceCapabilities = [
+  { label: 'Change & Patch Management', icon: RefreshCw },
+  { label: 'Provisioning & User Access', icon: Server },
+  { label: 'Security & Backups', icon: Lock },
+  { label: 'Server Monitoring Services', icon: Activity },
+];
+
+const awsSupportItems = [
+  'Secured infrastructure setup',
+  'Weekly server audit on all instances',
+  '24/7/365 monitoring and technical support',
+  'Explore and adopt new services from all new cloud provider',
+  'Server optimization of instances',
+  'High-availability cluster setup',
+  'DevOps support for your development team',
+  'Review your setup to save on monthly billing',
+  'Server and infrastructure scalability based on your budget',
+  'Free migration to new cloud infrastructure',
+  'Certified cloud experts',
+  'Setup and maintenance of monitoring and performance tools like New Relic, Dynatrace, and Datadog',
+];
+
+export default function AwsManagementPage() {
+  const [fullName, setFullName] = useState('');
+  const [workEmail, setWorkEmail] = useState('');
+  const [projectScope, setProjectScope] = useState('');
+  const [errors, setErrors] = useState<{
+    fullName?: string;
+    workEmail?: string;
+    projectScope?: string;
+  }>({});
+  const [formSent, setFormSent] = useState(false);
+
+  const handleQuoteSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const nextErrors: typeof errors = {};
+    if (!fullName.trim()) {
+      nextErrors.fullName = 'Please enter your full name.';
+    }
+    if (!workEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail.trim())) {
+      nextErrors.workEmail = 'Please enter a valid work email address.';
+    }
+    if (!projectScope.trim()) {
+      nextErrors.projectScope = 'Please describe your project scope and requirements.';
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length === 0) {
+      setFormSent(true);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans flex flex-col">
+      <Nav />
+
+      <main className="flex-1">
+        {/* 1. Compact Internal Page Header + Breadcrumb */}
+        <section className="pt-24 pb-12 lg:pt-28 lg:pb-14 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8 space-y-6">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-xs text-[var(--text-secondary)]"
+            >
+              <Link
+                href="/"
+                className={`inline-flex items-center gap-1.5 hover:text-[var(--primary)] transition-colors rounded ${FOCUS_RING}`}
+              >
+                <Home size={13} aria-hidden="true" />
+                <span>Home</span>
+              </Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <Link
+                href="/#services"
+                className={`hover:text-[var(--primary)] transition-colors rounded ${FOCUS_RING}`}
+              >
+                Services
+              </Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <span aria-current="page" className="font-medium text-[var(--primary)]">
+                AWS Management
+              </span>
+            </nav>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <h1
+                  className="text-4xl sm:text-[44px] font-normal leading-[1.08] tracking-tight text-[var(--text-primary)]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  AWS Management
+                  <span className="text-[var(--primary)]">.</span>
+                </h1>
+                <p className="text-base leading-relaxed text-[var(--text-secondary)] max-w-[60ch]">
+                  SupportPRO provides an AWS Support Service which is packed with AWS certified
+                  associates and quality assurance experts who can provide you the best end to end
+                  AWS services. Our experienced AWS certified associates help you deploy and create
+                  a flexible infrastructure with a comprehensive cost.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 flex items-center justify-center">
+                <img
+                  src={getImageSrc(imgAwsInfrastructure)}
+                  alt="AWS Management"
+                  className="w-full max-w-[380px] h-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. AWS Management Services */}
+        <section
+          id="services"
+          className="py-14 lg:py-16 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6 space-y-4">
+                <h2
+                  className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  AWS Management Services
+                  <span className="text-[var(--primary)]">.</span>
+                </h2>
+                <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+                  AWS Management services provide simple and efficient means to manage the AWS
+                  infrastructure and provides Enterprise-level AWS Support coverage so that you
+                  can focus on the applications. With Amazon Managed Services, one can reduce
+                  operational overhead and risk. Our Amazon Managed Services with certified
+                  associates automates the most common activities like a change in requests, patch
+                  management, provisioning, user access management, security, backup, and server
+                  monitoring services.
+                </p>
+              </div>
+
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {serviceCapabilities.map((cap) => {
+                  const Icon = cap.icon;
+                  return (
+                    <div
+                      key={cap.label}
+                      className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-5 flex flex-col gap-3"
+                    >
+                      <Icon
+                        size={20}
+                        strokeWidth={1.6}
+                        className="text-[var(--primary)]"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-semibold text-[var(--text-primary)] leading-snug">
+                        {cap.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Our AWS Support Service extends to */}
+        <section
+          id="includes"
+          className="py-14 lg:py-16 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h2
+                    className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    Our AWS Support Service extends to
+                    <span className="text-[var(--primary)]">:</span>
+                  </h2>
+                  <a
+                    href="#quote-form"
+                    className={`text-sm font-semibold text-[var(--primary)] hover:underline underline-offset-4 ${FOCUS_RING}`}
+                  >
+                    Request a Quote.
+                  </a>
+                </div>
+
+                <ul className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+                  {awsSupportItems.map((item) => (
+                    <li key={item} className="py-3.5 flex items-center gap-3.5">
+                      <span
+                        className="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Check size={12} strokeWidth={3} />
+                      </span>
+                      <span className="text-base font-medium text-[var(--text-primary)]">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="lg:col-span-5 flex items-center justify-center">
+                <img
+                  src={getImageSrc(imgAwsManagementIcon)}
+                  alt="AWS Management Services"
+                  className="w-full max-w-[360px] h-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Contact Us */}
+        <section id="contact" className="py-14 lg:py-16 bg-[var(--bg-base)]">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8 space-y-6">
+            <h2
+              className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Request a Quote
+              <span className="text-[var(--primary)]">.</span>
+            </h2>
+
+            <div id="quote-form">
+                <div className="w-full h-full rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 flex flex-col">
+                  <QuoteRequestForm defaultService="AWS Support" />
+                </div>
+              </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}

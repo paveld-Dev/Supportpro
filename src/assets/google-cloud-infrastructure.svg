@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="gcp-orange-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB04D"/>
+      <stop offset="50%" stop-color="#FF8101"/>
+      <stop offset="100%" stop-color="#D95D00"/>
+    </linearGradient>
+    <linearGradient id="gcp-dark-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A2F3B"/>
+      <stop offset="100%" stop-color="#191C24"/>
+    </linearGradient>
+    <linearGradient id="gcp-dark-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1C2029"/>
+      <stop offset="100%" stop-color="#111318"/>
+    </linearGradient>
+    <filter id="gcp-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="gcp-soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0B0D12" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- Isometric Base Grid Lines (subtle) -->
+  <g opacity="0.18" stroke="#FF8101" stroke-width="1" stroke-dasharray="4 4">
+    <path d="M120 340 L320 240 L520 340 L320 440 Z"/>
+    <path d="M180 340 L320 270 L460 340 L320 410 Z"/>
+  </g>
+
+  <!-- Glowing Connection Traces -->
+  <g stroke="url(#gcp-orange-glow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gcp-glow)">
+    <path d="M320 290 L165 210"/>
+    <path d="M320 290 L470 205"/>
+    <path d="M320 310 L170 385"/>
+    <path d="M320 310 L475 380"/>
+  </g>
+  <!-- Connection Nodes -->
+  <g fill="#FF8101">
+    <circle cx="165" cy="210" r="4"/>
+    <circle cx="470" cy="205" r="4"/>
+    <circle cx="170" cy="385" r="4"/>
+    <circle cx="475" cy="380" r="4"/>
+  </g>
+
+  <!-- TOP LEFT: GKE Kubernetes Container Pods -->
+  <g filter="url(#gcp-soft-shadow)" transform="translate(80, 120)">
+    <!-- Isometric Pad -->
+    <path d="M85 95 L150 62 L85 28 L20 62 Z" fill="url(#gcp-dark-top)" stroke="#FF8101" stroke-width="1.5"/>
+    <path d="M20 62 L85 95 L85 106 L20 73 Z" fill="#12151B"/>
+    <path d="M85 95 L150 62 L150 73 L85 106 Z" fill="#181C24"/>
+    <!-- 3 Container Cubes -->
+    <g transform="translate(45, 5)">
+      <path d="M40 20 L66 7 L40 -6 L14 7 Z" fill="#2F3543" stroke="#FF8101" stroke-width="1.4"/>
+      <path d="M14 7 L40 20 L40 44 L14 31 Z" fill="#1C2029"/>
+      <path d="M40 20 L66 7 L66 31 L40 44 Z" fill="#232834"/>
+      <circle cx="27" cy="24" r="3" fill="#FF8101"/>
+    </g>
+    <g transform="translate(15, 22)">
+      <path d="M40 20 L66 7 L40 -6 L14 7 Z" fill="#2F3543" stroke="#FF8101" stroke-width="1.4"/>
+      <path d="M14 7 L40 20 L40 44 L14 31 Z" fill="#1C2029"/>
+      <path d="M40 20 L66 7 L66 31 L40 44 Z" fill="#232834"/>
+      <circle cx="53" cy="24" r="3" fill="#FF8101"/>
+    </g>
+    <g transform="translate(65, 26)">
+      <path d="M40 20 L66 7 L40 -6 L14 7 Z" fill="#2F3543" stroke="#FF8101" stroke-width="1.4"/>
+      <path d="M14 7 L40 20 L40 44 L14 31 Z" fill="#1C2029"/>
+      <path d="M40 20 L66 7 L66 31 L40 44 Z" fill="#232834"/>
+      <circle cx="27" cy="24" r="3" fill="#FFB04D"/>
+    </g>
+  </g>
+
+  <!-- TOP RIGHT: GCP Telemetry & Compute Analytics Screen -->
+  <g filter="url(#gcp-soft-shadow)" transform="translate(385, 65)">
+    <rect x="0" y="0" width="175" height="118" rx="12" fill="url(#gcp-dark-top)" stroke="#FF8101" stroke-width="1.8" transform="skewY(-12)"/>
+    <g transform="skewY(-12)">
+      <circle cx="18" cy="16" r="3.5" fill="#FF8101"/>
+      <circle cx="30" cy="16" r="3.5" fill="#64748B"/>
+      <circle cx="42" cy="16" r="3.5" fill="#475569"/>
+      <line x1="14" y1="28" x2="161" y2="28" stroke="#334155" stroke-width="1"/>
+      <!-- Sparkline -->
+      <polyline points="18,82 45,64 72,72 102,44 130,54 156,36" fill="none" stroke="#FF8101" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="102" cy="44" r="4" fill="#FFB04D"/>
+      <circle cx="156" cy="36" r="4" fill="#FF8101"/>
+      <!-- Mini Bars -->
+      <rect x="20" y="94" width="18" height="10" rx="2" fill="#334155"/>
+      <rect x="44" y="88" width="18" height="16" rx="2" fill="#475569"/>
+      <rect x="68" y="80" width="18" height="24" rx="2" fill="#FF8101"/>
+      <rect x="92" y="86" width="18" height="18" rx="2" fill="#FFB04D"/>
+      <rect x="116" y="76" width="18" height="28" rx="2" fill="#FF8101"/>
+    </g>
+  </g>
+
+  <!-- BOTTOM LEFT: Compute Engine Server Stack -->
+  <g filter="url(#gcp-soft-shadow)" transform="translate(72, 295)">
+    <path d="M90 105 L165 68 L90 30 L15 68 Z" fill="url(#gcp-dark-top)" stroke="#FF8101" stroke-width="1.8"/>
+    <path d="M15 68 L90 105 L90 116 L15 79 Z" fill="#12151B"/>
+    <path d="M90 105 L165 68 L165 79 L90 116 Z" fill="#1A1E27"/>
+    <!-- 3 Stacked Blades -->
+    <g transform="translate(32, 34)">
+      <path d="M58 32 L112 5 L58 -22 L4 5 Z" fill="#2A303D" stroke="#475569" stroke-width="1"/>
+      <path d="M4 5 L58 32 L58 46 L4 19 Z" fill="#191D25"/>
+      <path d="M58 32 L112 5 L112 19 L58 46 Z" fill="#222732"/>
+      <circle cx="20" cy="18" r="2.5" fill="#FF8101"/>
+      <circle cx="30" cy="23" r="2.5" fill="#FFB04D"/>
+    </g>
+    <g transform="translate(32, 16)">
+      <path d="M58 32 L112 5 L58 -22 L4 5 Z" fill="#2D3340" stroke="#475569" stroke-width="1"/>
+      <path d="M4 5 L58 32 L58 46 L4 19 Z" fill="#191D25"/>
+      <path d="M58 32 L112 5 L112 19 L58 46 Z" fill="#222732"/>
+      <circle cx="20" cy="18" r="2.5" fill="#FF8101"/>
+      <circle cx="30" cy="23" r="2.5" fill="#FF8101"/>
+    </g>
+    <g transform="translate(32, -2)">
+      <path d="M58 32 L112 5 L58 -22 L4 5 Z" fill="#323846" stroke="#FF8101" stroke-width="1.4"/>
+      <path d="M4 5 L58 32 L58 46 L4 19 Z" fill="#191D25"/>
+      <path d="M58 32 L112 5 L112 19 L58 46 Z" fill="#222732"/>
+      <circle cx="20" cy="18" r="2.5" fill="#FFB04D"/>
+      <circle cx="30" cy="23" r="2.5" fill="#FF8101"/>
+    </g>
+  </g>
+
+  <!-- BOTTOM RIGHT: Cloud Storage Cylinder & Global Fiber -->
+  <g filter="url(#gcp-soft-shadow)" transform="translate(415, 315)">
+    <path d="M70 86 L132 55 L70 24 L8 55 Z" fill="url(#gcp-dark-top)" stroke="#FF8101" stroke-width="1.8"/>
+    <path d="M8 55 L70 86 L70 96 L8 65 Z" fill="#12151B"/>
+    <path d="M70 86 L132 55 L132 65 L70 96 Z" fill="#1A1E27"/>
+    <!-- Storage Cylinder -->
+    <path d="M36 10 L36 48 C36 58 104 58 104 48 L104 10 Z" fill="url(#gcp-dark-side)" stroke="#475569" stroke-width="1.2"/>
+    <ellipse cx="70" cy="10" rx="34" ry="13" fill="#2F3543" stroke="#FF8101" stroke-width="1.8"/>
+    <path d="M36 28 C36 38 104 38 104 28" stroke="#FF8101" stroke-width="2" fill="none"/>
+    <path d="M36 42 C36 52 104 52 104 42" stroke="#FFB04D" stroke-width="1.5" opacity="0.7" fill="none"/>
+  </g>
+
+  <!-- CENTER: Isometric Pad & Glowing GCP Cloud Core -->
+  <g filter="url(#gcp-soft-shadow)">
+    <!-- Base Pedestal -->
+    <path d="M320 356 L420 306 L320 256 L220 306 Z" fill="url(#gcp-dark-top)" stroke="#FF8101" stroke-width="2"/>
+    <path d="M220 306 L320 356 L320 370 L220 320 Z" fill="#111319"/>
+    <path d="M320 356 L420 306 L420 320 L320 370 Z" fill="#1A1E27"/>
+    <!-- Vertical Data Beams -->
+    <g stroke="#FF8101" stroke-width="2.5" stroke-linecap="round" filter="url(#gcp-glow)">
+      <line x1="300" y1="265" x2="300" y2="302"/>
+      <line x1="320" y1="265" x2="320" y2="310"/>
+      <line x1="340" y1="265" x2="340" y2="302"/>
+    </g>
+    <!-- Central 3D Cloud -->
+    <path d="M250 262 C226 262 212 246 212 226 C212 208 224 193 242 190 C248 164 272 146 300 146 C324 146 346 159 356 180 C362 178 369 177 376 177 C402 177 422 197 422 222 C422 246 404 262 378 262 Z"
+          fill="url(#gcp-dark-top)" stroke="url(#gcp-orange-glow)" stroke-width="3.5" filter="url(#gcp-glow)"/>
+    <!-- GCP Hexagon Emblem inside Cloud -->
+    <polygon points="318,180 344,195 344,225 318,240 292,225 292,195" fill="#161920" stroke="#FF8101" stroke-width="2.5"/>
+    <polygon points="318,192 333,201 333,219 318,228 303,219 303,201" fill="none" stroke="#FFB04D" stroke-width="1.8"/>
+    <circle cx="318" cy="210" r="5" fill="#FF8101"/>
+  </g>
+
+  <!-- Floating Isometric Accent Cubes -->
+  <g>
+    <g transform="translate(220, 115)">
+      <polygon points="10,0 20,5 10,10 0,5" fill="#FFB04D"/>
+      <polygon points="0,5 10,10 10,20 0,15" fill="#FF8101"/>
+      <polygon points="10,10 20,5 20,15 10,20" fill="#CC5800"/>
+    </g>
+    <g transform="translate(495, 255)">
+      <polygon points="8,0 16,4 8,8 0,4" fill="#FFB04D"/>
+      <polygon points="0,4 8,8 8,16 0,12" fill="#FF8101"/>
+      <polygon points="8,8 16,4 16,12 8,16" fill="#CC5800"/>
+    </g>
+    <g transform="translate(310, 415)">
+      <polygon points="8,0 16,4 8,8 0,4" fill="#334155"/>
+      <polygon points="0,4 8,8 8,16 0,12" fill="#1E293B"/>
+      <polygon points="8,8 16,4 16,12 8,16" fill="#0F172A"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,342 @@
+﻿'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  Check,
+  ChevronRight,
+  Clock,
+  FileText,
+  Home,
+  Lock,
+  Mail,
+  MapPin,
+  Minus,
+  Phone,
+  Plus,
+  User,
+  Users,
+} from 'lucide-react';
+import { Nav } from '@/components/nav';
+import { SiteFooter } from '@/components/footer';
+import { QuoteRequestForm } from '@/components/quote-request-form';
+import { PrimaryButton, SecondaryButton } from '@/components/ui/sp-button';
+import imgSemiDedicatedHero from '@/assets/illustration/semi-dedicated-hero-3d.png';
+
+const FOCUS_RING =
+  'focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-solid focus-visible:outline-[var(--focus-ring-color)] focus-visible:outline-offset-[var(--focus-ring-offset)]';
+
+const getImageSrc = (img: unknown): string => {
+  if (!img) return '';
+  if (typeof img === 'string') return img;
+  if (typeof img === 'object' && img !== null && 'src' in img) {
+    return String((img as { src: string }).src);
+  }
+  return String(img);
+};
+
+const capabilities = [
+  { label: 'Shared Between 2 Clients', icon: Users },
+  { label: '8-Hour Shifts, 5 Days/Week', icon: Clock },
+  { label: 'Trained on Your Systems', icon: FileText },
+  { label: 'SLA & NDA Protected', icon: Lock },
+];
+
+const advantages = [
+  'Well-trained, dedicated engineers shared only for two companies',
+  'Friendly atmosphere for easy interaction between you and our team',
+  'Cheaper than maintaining an in-house tech support team',
+  'All advanced administration works handled efficiently',
+  'The support team is trained on your line of business, systems, and processes',
+  'Available in 8 hour shifts, five days a week',
+  'Guaranteed assistance for at least 18 hours a week Secure information protected, Service Level Agreement/Non-Disclosure Agreement signed',
+];
+
+export default function SemiDedicatedSupportPage() {
+  const [planSelected, setPlanSelected] = useState(true);
+  const [staffCount, setStaffCount] = useState(1);
+
+  const [fullName, setFullName] = useState('');
+  const [workEmail, setWorkEmail] = useState('');
+  const [projectScope, setProjectScope] = useState('');
+  const [errors, setErrors] = useState<{
+    fullName?: string;
+    workEmail?: string;
+    projectScope?: string;
+  }>({});
+  const [formSent, setFormSent] = useState(false);
+
+  const unitPrice = 495;
+  const unitFormatted = unitPrice.toLocaleString('en-US');
+  const totalFormatted = (unitPrice * staffCount).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  const handleQuoteSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const nextErrors: typeof errors = {};
+    if (!fullName.trim()) {
+      nextErrors.fullName = 'Please enter your full name.';
+    }
+    if (!workEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail.trim())) {
+      nextErrors.workEmail = 'Please enter a valid work email address.';
+    }
+    if (!projectScope.trim()) {
+      nextErrors.projectScope = 'Please describe your project scope and requirements.';
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length === 0) {
+      setFormSent(true);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans flex flex-col">
+      <Nav />
+
+      <main className="flex-1">
+        {/* 1. Compact Internal Page Header + Breadcrumb */}
+        <section className="pt-24 pb-12 lg:pt-28 lg:pb-14 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8 space-y-6">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-xs text-[var(--text-secondary)]"
+            >
+              <Link
+                href="/"
+                className={`inline-flex items-center gap-1.5 hover:text-[var(--primary)] transition-colors rounded ${FOCUS_RING}`}
+              >
+                <Home size={13} aria-hidden="true" />
+                <span>Home</span>
+              </Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <Link
+                href="/dedicated-tech-support"
+                className={`hover:text-[var(--primary)] transition-colors rounded ${FOCUS_RING}`}
+              >
+                Support model
+              </Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <span aria-current="page" className="font-medium text-[var(--primary)]">
+                Semi-Dedicated Tech Support
+              </span>
+            </nav>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <h1
+                  className="text-4xl sm:text-[44px] font-normal leading-[1.08] tracking-tight text-[var(--text-primary)]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  Semi-Dedicated Tech Support
+                  <span className="text-[var(--primary)]">.</span>
+                </h1>
+                <p className="text-base leading-relaxed text-[var(--text-secondary)] max-w-[60ch]">
+                  This is a scaled-down version of the dedicated staff plan. The staff works for
+                  two clients generating higher efficiency for a lower cost.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 flex items-center justify-center">
+                <img
+                  src={getImageSrc(imgSemiDedicatedHero)}
+                  alt="Semi-Dedicated Tech Support"
+                  className="w-full max-w-[380px] h-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Advantages + 2x2 Capabilities */}
+        <section
+          id="services"
+          className="py-14 lg:py-16 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <h2
+                  className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  Semi-Dedicated Staff Advantages
+                  <span className="text-[var(--primary)]">.</span>
+                </h2>
+                <ul className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+                  {advantages.map((item) => (
+                    <li key={item} className="py-3.5 flex items-center gap-3.5">
+                      <span
+                        className="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Check size={12} strokeWidth={3} />
+                      </span>
+                      <span className="text-base font-medium text-[var(--text-primary)]">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {capabilities.map((cap) => {
+                  const Icon = cap.icon;
+                  return (
+                    <div
+                      key={cap.label}
+                      className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-5 flex flex-col gap-3"
+                    >
+                      <Icon
+                        size={20}
+                        strokeWidth={1.6}
+                        className="text-[var(--primary)]"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-semibold text-[var(--text-primary)] leading-snug">
+                        {cap.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Available Plans */}
+        <section
+          id="plans"
+          className="py-14 lg:py-16 bg-[var(--bg-base)] border-b border-[var(--border-subtle)]"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8 space-y-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <div className="space-y-1">
+                <h2
+                  className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  Available Plans
+                  <span className="text-[var(--primary)]">.</span>
+                </h2>
+                <p className="text-sm text-[var(--text-secondary)]">Billed per month</p>
+              </div>
+              <a
+                href="#quote-form"
+                className={`text-sm font-semibold text-[var(--primary)] hover:underline underline-offset-4 ${FOCUS_RING}`}
+              >
+                Request a Quote.
+              </a>
+            </div>
+
+            <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 space-y-5">
+              <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+                <div className="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                    <button
+                      type="button"
+                      aria-pressed={planSelected}
+                      aria-label="Select Semi Dedicated Staff Support - L1 and L2"
+                      onClick={() => setPlanSelected(!planSelected)}
+                      className={`w-5 h-5 rounded flex items-center justify-center border transition-colors shrink-0 ${FOCUS_RING} ${
+                        planSelected
+                          ? 'bg-[var(--primary)] border-[var(--primary)] text-[var(--primary-foreground)]'
+                          : 'border-[var(--border-strong)] bg-transparent'
+                      }`}
+                    >
+                      {planSelected && <Check size={14} strokeWidth={3} aria-hidden="true" />}
+                    </button>
+                    <div>
+                      <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                        Semi Dedicated Staff Support - L1 and L2
+                      </h3>
+                      <p className="text-sm text-[var(--text-secondary)] mt-0.5">
+                        4 hours x 5 days per week dedicated level 1 and 2 staff support/month
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between lg:justify-end gap-6 sm:gap-8 pl-8 lg:pl-0">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-sm text-[var(--text-secondary)] font-medium">
+                        Staff count
+                      </span>
+                      <div className="inline-flex items-center rounded-[var(--radius-pill)] border border-[var(--border-strong)] bg-[var(--surface-2)] p-1">
+                        <button
+                          type="button"
+                          onClick={() => setStaffCount((prev) => Math.max(1, prev - 1))}
+                          disabled={staffCount <= 1}
+                          aria-label="Decrease staff count"
+                          className={`w-7 h-7 rounded-[var(--radius-pill)] flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--surface-1)] disabled:opacity-30 transition-colors ${FOCUS_RING}`}
+                        >
+                          <Minus size={13} strokeWidth={2.5} aria-hidden="true" />
+                        </button>
+                        <span className="w-8 text-center text-sm font-semibold text-[var(--text-primary)] select-none">
+                          {staffCount}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setStaffCount((prev) => Math.min(99, prev + 1))}
+                          aria-label="Increase staff count"
+                          className={`w-7 h-7 rounded-[var(--radius-pill)] flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--surface-1)] transition-colors ${FOCUS_RING}`}
+                        >
+                          <Plus size={13} strokeWidth={2.5} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="text-right min-w-[180px]">
+                      <div className="text-xs text-[var(--text-secondary)]">
+                        ${unitFormatted} per staff / month
+                      </div>
+                      <div className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
+                        ${totalFormatted} total
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-end gap-3">
+                <a href="#services" className={`rounded-[var(--radius-pill)] ${FOCUS_RING}`}>
+                  <SecondaryButton type="button">
+                    <span>Continue Shopping</span>
+                  </SecondaryButton>
+                </a>
+                <a href="#contact" className={`rounded-[var(--radius-pill)] ${FOCUS_RING}`}>
+                  <PrimaryButton type="button">
+                    <span>Add To Cart</span>
+                  </PrimaryButton>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Contact Us */}
+        <section id="contact" className="py-14 lg:py-16 bg-[var(--bg-base)]">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6 lg:px-8 space-y-6">
+            <h2
+              className="text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-tight text-[var(--text-primary)]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Request a Quote
+              <span className="text-[var(--primary)]">.</span>
+            </h2>
+
+            <div id="quote-form">
+                <div className="w-full h-full rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6 flex flex-col">
+                  <QuoteRequestForm defaultService="Semi-Dedicated Tech Support" />
+                </div>
+              </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}

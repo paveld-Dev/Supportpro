@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" fill="none">
+  <!-- Subtle Orbital Rings -->
+  <circle cx="260" cy="200" r="145" stroke="#FF8101" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <circle cx="260" cy="200" r="102" stroke="#64748B" stroke-opacity="0.18" stroke-width="1.2"/>
+
+  <!-- Dashed Connections -->
+  <g stroke="#FF8101" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="4 4">
+    <line x1="260" y1="160" x2="112" y2="108"/>
+    <line x1="260" y1="160" x2="408" y2="108"/>
+    <line x1="260" y1="240" x2="112" y2="294"/>
+    <line x1="260" y1="240" x2="408" y2="294"/>
+  </g>
+
+  <!-- Central Outlined GCP Cloud -->
+  <path d="M172 252 C142 252 122 232 122 204 C122 180 138 160 162 156 C172 120 204 96 242 96 C276 96 306 116 320 144 C328 141 338 140 348 140 C382 140 408 166 408 200 C408 232 384 252 350 252 Z"
+        fill="#FF8101" fill-opacity="0.06" stroke="#FF8101" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Inner Kubernetes / GKE Hexagon -->
+  <polygon points="260,136 300,159 300,205 260,228 220,205 220,159" fill="#FF8101" fill-opacity="0.12" stroke="#FF8101" stroke-width="3"/>
+  <polygon points="260,154 284,168 284,196 260,210 236,196 236,168" stroke="#64748B" stroke-width="2" fill="none"/>
+  <circle cx="260" cy="182" r="7" fill="#FF8101"/>
+
+  <!-- Top-Left Badge: Compute Engine -->
+  <g transform="translate(64, 70)">
+    <rect x="0" y="0" width="88" height="62" rx="12" fill="#FF8101" fill-opacity="0.08" stroke="#FF8101" stroke-width="2.2"/>
+    <rect x="16" y="14" width="56" height="10" rx="3" stroke="#64748B" stroke-width="1.8"/>
+    <rect x="16" y="30" width="56" height="10" rx="3" stroke="#FF8101" stroke-width="1.8"/>
+    <circle cx="24" cy="19" r="2" fill="#FF8101"/>
+    <circle cx="24" cy="35" r="2" fill="#FF8101"/>
+    <line x1="16" y1="50" x2="54" y2="50" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Top-Right Badge: App Engine / Serverless -->
+  <g transform="translate(368, 70)">
+    <rect x="0" y="0" width="88" height="62" rx="12" fill="#FF8101" fill-opacity="0.08" stroke="#FF8101" stroke-width="2.2"/>
+    <polygon points="44,12 66,22 44,32 22,22" stroke="#FF8101" stroke-width="2" fill="#FF8101" fill-opacity="0.15"/>
+    <polyline points="22,31 44,41 66,31" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="22,40 44,50 66,40" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Bottom-Left Badge: Cloud Storage -->
+  <g transform="translate(64, 266)">
+    <rect x="0" y="0" width="88" height="62" rx="12" fill="#FF8101" fill-opacity="0.08" stroke="#FF8101" stroke-width="2.2"/>
+    <ellipse cx="44" cy="19" rx="20" ry="7" stroke="#FF8101" stroke-width="2" fill="#FF8101" fill-opacity="0.15"/>
+    <path d="M24 19 L24 43 C24 47 64 47 64 43 L64 19" stroke="#64748B" stroke-width="2"/>
+    <path d="M24 31 C24 35 64 35 64 31" stroke="#FF8101" stroke-width="1.8"/>
+  </g>
+
+  <!-- Bottom-Right Badge: Global Fiber Network -->
+  <g transform="translate(368, 266)">
+    <rect x="0" y="0" width="88" height="62" rx="12" fill="#FF8101" fill-opacity="0.08" stroke="#FF8101" stroke-width="2.2"/>
+    <circle cx="44" cy="31" r="18" stroke="#FF8101" stroke-width="2"/>
+    <ellipse cx="44" cy="31" rx="8" ry="18" stroke="#64748B" stroke-width="1.6"/>
+    <line x1="26" y1="31" x2="62" y2="31" stroke="#64748B" stroke-width="1.6"/>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" fill="none">
+  <!-- Subtle Background Geometry -->
+  <rect x="85" y="55" width="350" height="290" rx="28" stroke="#64748B" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- Central Cloud Frame -->
+  <path d="M160 250 C130 250 110 230 110 202 C110 178 126 158 150 154 C160 118 192 94 230 94 C264 94 294 114 308 142 C316 139 326 138 336 138 C370 138 396 164 396 198 C396 230 372 250 338 250 Z"
+        fill="#FF8101" fill-opacity="0.06" stroke="#FF8101" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- SaaS / PaaS / IaaS Stacked Architecture Inside Cloud -->
+  <g transform="translate(194, 146)">
+    <rect x="0" y="0" width="124" height="22" rx="6" fill="#FF8101" fill-opacity="0.15" stroke="#FF8101" stroke-width="2.2"/>
+    <circle cx="14" cy="11" r="3" fill="#FF8101"/>
+    <line x1="26" y1="11" x2="96" y2="11" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+
+    <rect x="0" y="30" width="124" height="22" rx="6" fill="#FF8101" fill-opacity="0.08" stroke="#64748B" stroke-width="2"/>
+    <circle cx="14" cy="41" r="3" fill="#FF8101"/>
+    <line x1="26" y1="41" x2="86" y2="41" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+
+    <rect x="0" y="60" width="124" height="22" rx="6" fill="#FF8101" fill-opacity="0.15" stroke="#FF8101" stroke-width="2.2"/>
+    <circle cx="14" cy="71" r="3" fill="#FF8101"/>
+    <line x1="26" y1="71" x2="104" y2="71" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Left Floating Security Shield -->
+  <g transform="translate(56, 152)">
+    <rect x="0" y="0" width="76" height="84" rx="14" fill="#FF8101" fill-opacity="0.08" stroke="#FF8101" stroke-width="2.2"/>
+    <path d="M38 18 L56 26 L56 44 C56 56 38 66 38 66 C38 66 20 56 20 44 L20 26 Z"
+          fill="#FF8101" fill-opacity="0.16" stroke="#FF8101" stroke-width="2.4" stroke-linejoin="round"/>
+    <polyline points="30,42 36,48 47,36" stroke="#64748B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right Floating 24/7 Vigilant Monitoring Pulse -->
+  <g transform="translate(388, 152)">
+    <rect x="0" y="0" width="76" height="84" rx="14" fill="#FF8101" fill-opacity="0.08" stroke="#FF8101" stroke-width="2.2"/>
+    <polyline points="12,46 24,46 31,26 39,58 47,34 53,46 64,46" stroke="#FF8101" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="38" cy="20" r="4" fill="#64748B"/>
+  </g>
+
+  <!-- Bottom VM Migration & Cost Optimization Bar -->
+  <g transform="translate(140, 286)">
+    <rect x="0" y="0" width="240" height="44" rx="22" fill="#FF8101" fill-opacity="0.08" stroke="#64748B" stroke-width="2"/>
+    <circle cx="28" cy="22" r="10" fill="#FF8101"/>
+    <polyline points="24,22 27,25 33,19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="50" y1="22" x2="174" y2="22" stroke="#FF8101" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <circle cx="212" cy="22" r="10" stroke="#FF8101" stroke-width="2.2" fill="#FF8101" fill-opacity="0.18"/>
+  </g>
+</svg>
